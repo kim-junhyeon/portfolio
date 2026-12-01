@@ -297,15 +297,15 @@ ab = head('소개 | 김준현', 0, 'about') + f'''
 <div>
 <p style="font-size:18px;color:var(--navy);font-weight:700">'플레이어가 이 순간 무엇을 느껴야 하는가'부터 정하고, 그 감정이 생기도록 규칙과 레벨을 거꾸로 짭니다.</p>
 <p>방송연예학과에서 연극 연출을 하며, 한 장면의 감정을 위해 조명과 음향의 타이밍, 배우의 동선을 계속 연구했습니다. 그 경험을 플레이어가 직접 움직이는 게임에서 쓰고 싶어 게임 기획을 시작했습니다.</p>
-<div class="chips"><span class="chip">감정 곡선 기반 레벨 설계</span><span class="chip">수치로 해법을 강제하는 퍼즐</span><span class="chip">바로 구현되는 기획서</span><span class="chip">연출 전공의 장면 구성 감각</span><span class="chip">AI와 함께 끝까지 구현</span></div>
+<div class="chips"><span class="chip">감정 곡선 기반 레벨 설계</span><span class="chip">직접 플레이로 검증하는 튜닝</span><span class="chip">연출 전공의 장면 구성 감각</span><span class="chip">AI와 함께 끝까지 구현</span></div>
 <div class="btns"><a class="btn n" href="files/portfolio.pdf?v=1127c">포트폴리오 PDF</a><a class="btn o" href="mailto:junhyeon.kim.work@gmail.com">junhyeon.kim.work@gmail.com</a></div>
 </div></div>
 
 <h3>걸어온 길</h3>
 <div class="tl">
-<div><b>2026.04 ~ 12</b> 디벨로켓(경일게임아카데미) 게임 기획 교육과정 (2026.12 수료 예정): Aftermath, 잔향, WHO AM I?, 메모리 엔더</div>
+<div><b>2026.04 ~ 12</b> 디벨로켓(경일게임아카데미) 게임 기획 교육과정 (2026.12 수료 예정): Aftermath, 잔향, WHO AM I?</div>
 <div><b>2025.11 ~ 2026.03</b> 오진양행 서비스사업부: 커피머신 방문 수리, 점검 및 고장 원인 진단</div>
-<div><b>2023.02</b> 가톨릭관동대학교 방송연예학과 연출전공 학사 졸업</div>
+<div><b>2023.03</b> 가톨릭관동대학교 방송연예학과 연출전공 학사 졸업</div>
 <div><b>2021</b> 정기공연 '벚꽃동산' 연출, 30명, 2개월, 40석 7회 전석 만석 / 극단 임영씨어터 대표로 '하멜린' 기획, 운영, 정산</div>
 <div><b>2019</b> 정기공연 '임차인' 첫 연출 (7회)</div>
 </div>
@@ -325,7 +325,7 @@ ab = head('소개 | 김준현', 0, 'about') + f'''
 <tr><td>이 사이트</td><td>구성, 내용 결정</td><td>페이지 코드, 내용 정리</td></tr></table>
 
 <h3>도구</h3>
-<div class="chips"><span class="chip">Unity 6</span><span class="chip">VS Code</span><span class="chip">Git</span><span class="chip">Claude, Claude Code</span><span class="chip">Jira</span><span class="chip">Confluence</span><span class="chip">Notion</span><span class="chip">Excel</span><span class="chip">PowerPoint</span></div>
+<div class="chips"><span class="chip">Unity 6</span><span class="chip">VS Code</span><span class="chip">Visual Studio</span><span class="chip">Git</span><span class="chip">Claude, Claude Code</span><span class="chip">Jira</span><span class="chip">Confluence</span><span class="chip">Notion</span><span class="chip">Excel</span><span class="chip">PowerPoint</span></div>
 </div></section>
 
 <section class="s alt"><div class="wrap">
