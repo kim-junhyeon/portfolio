@@ -35,7 +35,7 @@ def head(title, depth, active, scene=''):
     return f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="콘텐츠, 시스템 기획자 김준현 포트폴리오">
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{p}assets/style.css?v=21"></head><body class="script">
+<link rel="stylesheet" href="{p}assets/style.css?v=22"></head><body class="script">
 <nav class="top"><div class="wrap"><a class="brand" href="{p}index.html#1">김준현</a><ul>{items}</ul></div></nav>
 <main class="desk"><article class="paper">
 <div class="shead"><div><b>작품</b><span>김준현 포트폴리오</span></div><div><b>장</b><span>제2장 지금까지 한 프로젝트</span></div><div><b>장면</b><span>{scene}</span></div><div><a href="{p}index.html#2">목록으로</a></div></div>
@@ -74,6 +74,7 @@ def next_block(slug, depth=1):
 def write(path, html):
     if path.startswith('projects/') and '</header>' in html:
         slug = os.path.basename(path)[:-5]
+        html = html.replace('</header>', '</header>' + next_block(slug).replace('class="next"', 'class="next top"'), 1)
         html = html.replace('</article></main>', next_block(slug) + '</article></main>', 1)
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -290,5 +291,6 @@ an = head('트릭컬 리바이브 분석 | 김준현', 0, 'analysis', SCENE['ana
 </div>
 </div></section>
 ''' + foot(0).replace('</article></main>', next_block('analysis', 0) + '</article></main>', 1)
+an = an.replace('</header>', '</header>' + next_block('analysis', 0).replace('class="next"', 'class="next top"'), 1)
 write('analysis.html', an)
 print('ok')

@@ -217,3 +217,7 @@ body.script footer a{color:#E6E1DA}
  body.script .wrap{padding:0 16px}
  body.script table{display:block;overflow-x:auto}
 }
+body.script .next.top{background:#F4F2EE;border-top:0;border-bottom:1px dashed #C9C6CF;padding:12px 0}
+body.script .next.top .box{padding:10px 16px;border-top-width:2px}
+body.script .next.top .box b{font-size:15px}
+body.script .next.top .box span{display:none}
