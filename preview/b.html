@@ -26,6 +26,9 @@ nav.top .brand{color:#fff;font-weight:700;text-decoration:none;font-size:17px}
 nav.top ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
 nav.top a{color:#fff;font-weight:700;text-decoration:none;font-size:16px}
 nav.top a.on{color:var(--tab2)}
+nav.top ul{align-items:center}
+nav.top a.navpdf{padding:5px 14px;border:2px solid var(--tab2);border-radius:4px;color:var(--tab2)}
+nav.top a.navpdf:hover{background:var(--tab2);color:var(--ink)}
 
 /* 가로 대본 묶음. 장 하나가 한 장, 장 안에서는 스크롤 */
 .stage{height:calc(100% - 60px);display:flex;align-items:center;justify-content:center}
@@ -95,7 +98,13 @@ nav.top a.on{color:var(--tab2)}
 /* 1장 */
 .cv3{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .idp{width:120px;border-radius:3px;display:block}
-table.play td.tbd{color:#B5B1BC}
+table.play td.hr{font-weight:700;white-space:nowrap}
+table.play td.nt{color:var(--dir);font-size:13px}
+table.play td{padding:7px 10px}
+.more{font-size:14px;margin:22px 0 10px;color:var(--ink)}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px}
+.chips li{border:1px solid var(--line);background:#fff;padding:5px 10px;font-size:13px;border-radius:3px}
+.chips b{color:var(--tab);font-weight:700}
 .me img{width:150px;border-radius:4px;display:block}
 .me h1{font-family:'Gowun Batang',serif;font-size:44px;margin:14px 0 0;line-height:1.1}
 .me .role{margin:4px 0 14px;font-size:14.5px;color:var(--dir)}
@@ -207,7 +216,7 @@ table.scene td.ask{color:var(--dir)}
 </head>
 <body>
 <nav class="top"><div class="w"><a class="brand" href="#1" data-go="0">김준현</a>
-<ul><li><a href="#1" data-go="0">이력서</a></li><li><a href="#2" data-go="1">지금까지 한 프로젝트</a></li><li><a href="#3" data-go="2">자기소개</a></li></ul></div></nav>
+<ul><li><a href="#1" data-go="0">이력서</a></li><li><a href="#2" data-go="1">지금까지 한 프로젝트</a></li><li><a href="#3" data-go="2">자기소개</a></li><li><a class="navpdf" href="../files/portfolio.pdf?v=1201" target="_blank" rel="noopener">PDF</a></li></ul></div></nav>
 
 <main class="stage">
 <div class="bundle">
@@ -378,14 +387,34 @@ table.scene td.ask{color:var(--dir)}
 </section>
 <section class="blk" data-sec="게임 플레이 기록">
 <h3>게임 플레이 기록</h3>
-<p class="sub">오래 플레이한 게임과 플레이 기록입니다.</p>
+<p class="sub">스팀과 휴대폰 기록을 합쳤습니다. 50시간 이상은 표로, 나머지는 아래에 시간순으로 정리했습니다.</p>
 <table class="cue play">
-<tr><th style="width:24%">게임</th><th>장르</th><th>플랫폼</th><th>플레이 기간</th><th>플레이 시간</th><th>진행도</th></tr>
-<tr><td class="k">림버스 컴퍼니</td><td>수집형 RPG, 턴제</td><td class="tbd">입력 예정</td><td class="tbd">입력 예정</td><td class="tbd">입력 예정</td><td class="tbd">입력 예정</td></tr>
-<tr><td class="k">라이브러리 오브 루이나</td><td>덱 빌딩, 턴제</td><td class="tbd">입력 예정</td><td class="tbd">입력 예정</td><td class="tbd">입력 예정</td><td class="tbd">입력 예정</td></tr>
-<tr><td class="k">젤다의 전설 왕국의 눈물</td><td>오픈월드 어드벤처</td><td class="tbd">입력 예정</td><td class="tbd">입력 예정</td><td class="tbd">입력 예정</td><td class="tbd">입력 예정</td></tr>
-<tr><td class="k">트릭컬 리바이브</td><td>수집형 RPG</td><td class="tbd">입력 예정</td><td class="tbd">입력 예정</td><td class="tbd">입력 예정</td><td class="tbd">입력 예정</td></tr>
+<tr><th style="width:25%">게임</th><th style="width:20%">장르</th><th style="width:13%">플랫폼</th><th style="width:14%">플레이 시간</th><th>비고</th></tr>
+<tr><td class="k">하스스톤</td><td>디지털 카드 게임</td><td>모바일</td><td class="hr">2,988시간</td><td class="nt"></td></tr>
+<tr><td class="k">림버스 컴퍼니</td><td>수집형 RPG, 턴제</td><td>PC, 모바일</td><td class="hr">2,839시간</td><td class="nt">스팀 1,118시간, 모바일 1,720시간</td></tr>
+<tr><td class="k">붕괴: 스타레일</td><td>수집형 RPG, 턴제</td><td>PC, 모바일</td><td class="hr">약 800시간</td><td class="nt">PC 시간 추정</td></tr>
+<tr><td class="k">젠레스 존 제로</td><td>액션 RPG</td><td>PC, 모바일</td><td class="hr">약 800시간</td><td class="nt">PC 시간 추정</td></tr>
+<tr><td class="k">이터널 리턴</td><td>배틀로얄 MOBA</td><td>PC</td><td class="hr">752시간</td><td class="nt"></td></tr>
+<tr><td class="k">리버스: 1999</td><td>수집형 RPG, 턴제</td><td>모바일</td><td class="hr">263시간</td><td class="nt"></td></tr>
+<tr><td class="k">원신</td><td>오픈월드 액션 RPG</td><td>PC, 모바일</td><td class="hr">200 ~ 300시간</td><td class="nt">PC 시간 추정</td></tr>
+<tr><td class="k">명일방주: 엔드필드</td><td>전략 RPG</td><td>PC, 모바일</td><td class="hr">200 ~ 300시간</td><td class="nt">PC 시간 추정</td></tr>
+<tr><td class="k">스도리카</td><td>수집형 RPG, 턴제</td><td>모바일</td><td class="hr">225시간</td><td class="nt"></td></tr>
+<tr><td class="k">몬스터 헌터 라이즈</td><td>헌팅 액션</td><td>PC</td><td class="hr">194시간</td><td class="nt"></td></tr>
+<tr><td class="k">오버워치</td><td>팀 기반 FPS</td><td>PC</td><td class="hr">183시간</td><td class="nt"></td></tr>
+<tr><td class="k">라이브러리 오브 루이나</td><td>덱 빌딩, 턴제</td><td>PC</td><td class="hr">113시간</td><td class="nt">도전 과제 76/76 전부 달성</td></tr>
+<tr><td class="k">레인보우 식스 시즈</td><td>전술 FPS</td><td>PC</td><td class="hr">109시간</td><td class="nt"></td></tr>
+<tr><td class="k">트릭컬 리바이브</td><td>수집형 RPG</td><td>모바일</td><td class="hr">95시간</td><td class="nt"></td></tr>
+<tr><td class="k">에이펙스 레전드</td><td>배틀로얄 FPS</td><td>PC</td><td class="hr">88시간</td><td class="nt"></td></tr>
+<tr><td class="k">프린세스 커넥트! Re:Dive</td><td>수집형 RPG</td><td>모바일</td><td class="hr">68시간</td><td class="nt"></td></tr>
+<tr><td class="k">승리의 여신: 니케</td><td>슈팅 수집형 RPG</td><td>모바일</td><td class="hr">67시간</td><td class="nt"></td></tr>
+<tr><td class="k">세븐나이츠</td><td>수집형 RPG</td><td>모바일</td><td class="hr">63시간</td><td class="nt"></td></tr>
+<tr><td class="k">타워 오브 판타지</td><td>오픈월드 액션 RPG</td><td>모바일</td><td class="hr">61시간</td><td class="nt"></td></tr>
+<tr><td class="k">몬스터 헌터: 월드</td><td>헌팅 액션</td><td>PC</td><td class="hr">59시간</td><td class="nt"></td></tr>
+<tr><td class="k">에테르 게이저</td><td>액션 수집형 RPG</td><td>모바일</td><td class="hr">58시간</td><td class="nt"></td></tr>
+<tr><td class="k">엘든 링</td><td>소울라이크 액션 RPG</td><td>PC</td><td class="hr">54시간</td><td class="nt"></td></tr>
 </table>
+<h4 class="more">그 외 플레이한 게임</h4>
+<ul class="chips"><li>탁트오퍼스 <b>49시간</b></li><li>명조: 워더링 웨이브 <b>46시간</b></li><li>로보토미 코퍼레이션 <b>46시간</b></li><li>메멘토 모리 <b>42시간</b></li><li>세피리아 <b>42시간</b></li><li>DJMAX RESPECT V <b>39시간</b></li><li>Pokémon Champions <b>36시간</b></li><li>어쌔신 크리드 4 블랙 플래그 <b>34시간</b></li><li>팰월드 <b>32시간</b></li><li>블랙클로버 모바일 <b>30시간</b></li><li>어쌔신 크리드 오디세이 <b>30시간</b></li><li>파 크라이 5 <b>30시간</b></li><li>데이브 더 다이버 <b>28시간</b></li><li>코어 키퍼 <b>27시간</b></li><li>Cytus II <b>24시간</b></li><li>블루 아카이브 <b>21시간</b></li><li>아이작의 번제: 리버스 <b>21시간</b></li><li>툼 레이더 <b>16시간</b></li><li>레전드 오브 룬테라 <b>15시간</b></li><li>쿠키런 키우기 <b>15시간</b></li><li>섀도우버스 <b>14시간</b></li><li>산나비 <b>14시간</b></li><li>메이플스토리M <b>13시간</b></li><li>유희왕 마스터 듀얼 <b>12시간</b></li><li>디비니티: 오리지널 신 2 <b>12시간</b></li><li>ALTER EGO <b>12시간</b></li><li>Deemo <b>9시간</b></li><li>R.E.P.O. <b>8시간</b></li><li>워프레임 <b>8시간</b></li><li>쿠키런: 킹덤 <b>6시간</b></li><li>PEAK <b>6시간</b></li><li>신월동행 <b>4시간</b></li><li>언더테일 <b>4시간</b></li><li>DEEMO II <b>3시간</b></li><li>회색도시 <b>3시간</b></li></ul>
 </section>
 <section class="blk" data-sec="AI 활용">
 <h3>AI 활용</h3>
