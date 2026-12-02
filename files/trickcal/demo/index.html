@@ -92,7 +92,7 @@ footer{max-width:900px;margin:0 auto;padding:6px 20px 32px;font-size:13px;color:
 <header>
   <div class="sub">김준현 / 트릭컬 파티마 적용 제안 데모</div>
   <h1>화이트보드 (일일 퀘스트)</h1>
-  <p>별첨 2장의 화이트보드를 직접 해 볼 수 있게 만든 데모입니다. 초록 버튼으로 1번부터 오늘 할 일을 끝내 보세요.</p>
+  <p>파티마 제안서 2장의 화이트보드를 직접 해 볼 수 있게 만든 데모입니다. 초록 버튼으로 1번부터 오늘 할 일을 끝내 보세요.</p>
 </header>
 
 <main>
@@ -107,8 +107,7 @@ footer{max-width:900px;margin:0 auto;padding:6px 20px 32px;font-size:13px;color:
       <div class="tray"></div>
     </div>
     <div class="controls">
-      <button class="btn b" id="next">다음 날로</button>
-      <button class="btn b" id="reset">처음부터</button>
+      <button class="btn b" id="reset">다시 해 보기</button>
     </div>
   </div>
 
@@ -179,7 +178,7 @@ async function doQuest(){
   await wait(250); row.classList.add("done");
   await wait(900);
   if(nowIndex()>=0){ focusNow(); document.querySelector(`#q${nowIndex()} .go`).focus(); }
-  else { document.getElementById("stamp").classList.add("on"); document.getElementById("next").focus(); }
+  else { document.getElementById("stamp").classList.add("on"); document.getElementById("reset").focus(); }
 }
 async function newDay(d){
   const er=document.getElementById("eraser");
@@ -196,7 +195,6 @@ document.getElementById("sDo").onclick=doQuest;
 document.getElementById("sClose").onclick=closeSheet;
 document.getElementById("sheet").onclick=e=>{ if(e.target.id==="sheet") closeSheet(); };
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeSheet(); });
-document.getElementById("next").onclick=()=>newDay(day+1);
 document.getElementById("reset").onclick=()=>newDay(1);
 done=QUESTS.map(()=>false); build(); writeAll();
 </script>
