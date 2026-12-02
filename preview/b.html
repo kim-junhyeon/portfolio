@@ -223,7 +223,7 @@ table.scene td.ask{color:var(--dir)}
 <main class="stage">
 <div class="bundle">
 <div class="bind" aria-hidden="true"></div>
-<div class="side"><a href="#1" data-go="0"><b>1장</b><span>이력서</span></a><a href="#2" data-go="1"><b>2장</b><span>프로젝트</span></a><a href="#3" data-go="2"><b>3장</b><span>자기소개</span></a></div>
+<div class="side"><a href="#1" data-go="0"><b>1장</b><span>이력서</span></a><a href="#2" data-go="1"><b>2장</b><span>프로젝트</span></a><a href="#3" data-go="2"><b>3장</b><span>자기소개</span></a><ul class="toc"></ul></div>
 <div class="pull" aria-hidden="true"><span></span><i><b></b></i></div>
 
 <!-- 1장 이력서 -->
@@ -485,7 +485,7 @@ function fit(){
   r.style.zoom=z; r.style.setProperty('--H',(innerHeight/z)+'px'); r.style.setProperty('--W',(innerWidth/z)+'px');
 }
 fit(); addEventListener('resize',fit);
-const sheets=[...document.querySelectorAll('.sheet')], N=sheets.length;
+const sheets=[...document.querySelectorAll('.sheet')], N=sheets.length, toc=document.querySelector('.toc');
 function secs(s){return [...s.querySelectorAll('[data-sec]')];}
 sheets.forEach((s,i)=>{
   const head=document.createElement('div'); head.className='head';
@@ -499,7 +499,8 @@ function watch(s){
   let on=secs(s)[0];
   secs(s).forEach(e=>{if(e.getBoundingClientRect().top<=mid)on=e;});
   if(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-2){const all=secs(s);on=all[all.length-1];}
-  s.querySelectorAll('.scs button').forEach(b=>b.classList.toggle('on',b.dataset.k===on.dataset.sec));
+  s.querySelectorAll('.toc a,.scs button').forEach(b=>b.classList.toggle('on',b.dataset.k===on.dataset.sec));
+  toc.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.k===on.dataset.sec));
   s.querySelectorAll('.proj').forEach(p=>p.classList.toggle('lit',p===on));
 }
 function paint(){
@@ -507,6 +508,7 @@ function paint(){
   document.querySelectorAll('.side>a').forEach((a,k)=>a.classList.toggle('on',k===cur));
   document.querySelectorAll('nav.top ul a').forEach((a,k)=>a.classList.toggle('on',k===cur));
   const s=sheets[cur];
+  toc.innerHTML=secs(s).length>1?secs(s).map(e=>`<li><a href="#" data-k="${e.dataset.sec}">${e.dataset.sec}</a></li>`).join(''):'';
   watch(s); history.replaceState(null,'','#'+(cur+1));
 }
 function go(t,atEnd){
@@ -520,7 +522,7 @@ function go(t,atEnd){
 }
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]'); if(g){e.preventDefault();go(+g.dataset.go);return;}
-  const k=e.target.closest('.scs button'); if(k){e.preventDefault();
+  const k=e.target.closest('.toc a,.scs button'); if(k){e.preventDefault();
     const s=sheets[cur], el=secs(s).find(x=>x.dataset.sec===k.dataset.k), sc=s.querySelector('.scroll');
     sc.scrollTop+=el.getBoundingClientRect().top-sc.getBoundingClientRect().top-(el.classList.contains('poster')?0:24);}
 
