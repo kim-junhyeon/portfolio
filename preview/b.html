@@ -24,7 +24,7 @@ nav.top a.on{color:#FF8A7A}
 
 /* 가로 대본 묶음. 장 하나가 한 장, 장 안에서는 스크롤 */
 .stage{height:calc(100% - 60px);display:flex;align-items:center;justify-content:center}
-.bundle{position:relative;perspective:2400px;perspective-origin:50% 0;width:min(1240px,calc(100vw - 290px));height:calc(100vh - 120px)}
+.bundle{position:relative;perspective:9000px;perspective-origin:50% 0;width:min(1240px,calc(100vw - 290px));height:calc(100vh - 120px)}
 .bundle::before,.bundle::after{content:"";position:absolute;left:6px;right:6px;bottom:-6px;height:100%;background:#E9E7E2;z-index:0;box-shadow:0 20px 40px rgba(0,0,0,.4)}
 .bundle::after{left:12px;right:12px;bottom:-11px;background:#D9D6CF;z-index:-1}
 .bind{position:absolute;left:-4px;right:-4px;top:-10px;height:16px;background:#141216;z-index:60;border-radius:3px}
@@ -36,8 +36,8 @@ nav.top a.on{color:#FF8A7A}
 .sheet.under{visibility:visible;z-index:4}
 .sheet.lift{visibility:visible;z-index:6;animation:lift .75s cubic-bezier(.45,.05,.35,1) forwards}
 .sheet.drop{visibility:visible;z-index:6;animation:drop .75s cubic-bezier(.45,.05,.35,1) forwards}
-@keyframes lift{0%{transform:rotateX(0)}100%{transform:rotateX(115deg)}}
-@keyframes drop{0%{transform:rotateX(115deg)}100%{transform:rotateX(0)}}
+@keyframes lift{0%{transform:rotateX(0);opacity:1}55%{opacity:1}100%{transform:rotateX(90deg);opacity:0}}
+@keyframes drop{0%{transform:rotateX(90deg);opacity:0}45%{opacity:1}100%{transform:rotateX(0);opacity:1}}
 
 .head{display:grid;grid-template-columns:150px auto 1fr 80px;border-bottom:2px solid var(--ink);font-size:13px;flex:none;background:var(--paper);position:relative;z-index:10}
 .head div{padding:10px 16px 8px;border-right:1px solid var(--line)}
@@ -101,8 +101,8 @@ table.play td.tbd{color:#B5B1BC}
 .col dd span{display:block;color:var(--dir);font-size:12.5px}
 
 /* 장 표지: 핀 조명 하나가 제목을 비춘다 */
-.poster{position:relative;background:var(--stage);color:#fff;padding:64px 250px 44px 64px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px;align-items:end;overflow:hidden}
-.poster .pnum{position:absolute!important;right:30px;bottom:-60px;font-weight:900;font-size:330px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(200,55,45,.75);letter-spacing:-.04em;pointer-events:none}
+.poster{position:relative;background:var(--stage);color:#fff;height:360px;padding:40px 250px 40px 64px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px;align-items:center;overflow:hidden}
+.poster .pnum{position:absolute!important;right:44px;top:50%;transform:translateY(-50%);font-weight:900;font-size:300px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(200,55,45,.75);letter-spacing:-.04em;pointer-events:none}
 /* 위에서 떨어지는 핀 조명: 빛줄기와 바닥의 빛 웅덩이. 페이더를 올리듯 한 번에 서서히 켠다 */
 .poster .beam{position:absolute;left:40px;top:0;width:560px;height:100%;pointer-events:none;opacity:0;
  background:linear-gradient(180deg,rgba(255,240,205,.34),rgba(255,240,205,.10) 75%,rgba(255,240,205,0));
@@ -173,9 +173,9 @@ table.scene td.ask{color:var(--dir)}
 .dark .scroll{background:var(--stage)}
 .dark .pad{padding-top:40px}
 .part{color:#9A96A3;font-size:14px;font-weight:700;margin:0 0 14px}
-.proj{display:grid;grid-template-columns:1.05fr 1fr;background:var(--paper);margin:0 0 40px;min-height:380px;filter:brightness(.42) saturate(.7);transition:filter .5s ease,box-shadow .5s ease}
+.proj{display:grid;grid-template-columns:1.05fr 1fr;background:var(--paper);margin:0 0 40px;height:450px;filter:brightness(.42) saturate(.7);transition:filter .5s ease,box-shadow .5s ease}
 .proj.lit,.proj:hover{filter:none;box-shadow:0 0 0 1px rgba(255,244,220,.5),0 0 90px 10px rgba(255,244,220,.16)}
-.proj .pic{background:#111;min-height:380px}
+.proj .pic{background:#111;height:450px}
 .proj .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .proj .txt{padding:26px 36px 24px;display:flex;flex-direction:column}
 .proj small{color:var(--dir);font-size:13px}
