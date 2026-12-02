@@ -39,7 +39,7 @@ nav.top a.on{color:#FF8A7A}
 @keyframes lift{0%{transform:rotateX(0)}100%{transform:rotateX(115deg)}}
 @keyframes drop{0%{transform:rotateX(115deg)}100%{transform:rotateX(0)}}
 
-.head{display:grid;grid-template-columns:150px 1fr 1fr 96px;border-bottom:2px solid var(--ink);font-size:13px;flex:none;background:var(--paper)}
+.head{display:grid;grid-template-columns:150px 1fr 1fr 96px;border-bottom:2px solid var(--ink);font-size:13px;flex:none;background:var(--paper);position:relative;z-index:10}
 .head div{padding:10px 16px 8px;border-right:1px solid var(--line)}
 .head div:last-child{border-right:0;text-align:right}
 .head b{display:block;font-size:11px;color:var(--dir);font-weight:600}
@@ -62,6 +62,24 @@ nav.top a.on{color:#FF8A7A}
 .turn button{all:unset;cursor:pointer;font-weight:700;color:var(--tab);font-size:16px}
 .dark .turn{border-color:#3d3c42}
 
+
+.chs span{display:flex;gap:4px;flex-wrap:wrap}
+.chs button,.pick .scn,.menu button{all:unset;cursor:pointer}
+.chs button{font-weight:700;padding:0 8px;border-radius:3px;color:var(--dir)}
+.chs button:first-child{margin-left:-8px}
+.chs button:hover{color:var(--ink);background:#EFEDE9}
+.chs button.on{color:#fff;background:var(--ink)}
+.pick{position:relative}
+.pick .scn{font-weight:700}
+.pick .scn::after{content:"";display:inline-block;margin-left:8px;border:4px solid transparent;border-top:5px solid var(--dir);transform:translateY(3px)}
+.menu{display:none;position:absolute;left:0;top:100%;min-width:200px;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,.18);z-index:30}
+.pick.open .menu{display:block}
+.menu button{display:block;padding:7px 16px;font-size:13.5px;width:100%;box-sizing:border-box}
+.menu button:hover{background:#F4F2EE}
+.menu button.on{font-weight:700;color:var(--tab)}
+.turn::after{content:"계속 내리면 다음 장으로 넘어갑니다";position:absolute;left:50%;transform:translateX(-50%);font-size:13px;color:var(--dir);opacity:0;transition:opacity .2s}
+.turn{position:relative}
+.turn.ready::after{opacity:1}
 /* 1장 */
 .cv3{display:grid;grid-template-columns:230px 1fr 1fr;gap:34px}
 .me img{width:150px;border-radius:4px;display:block}
@@ -109,7 +127,12 @@ table.cue td.k{font-weight:700;background:#F4F2EE}
 table.cue tr.dir td{background:#FBEDEB}
 table.cue tr.dir td.k{background:#C8372D;color:#fff}
 table.cue .em{font-weight:700}
-table.scene td{font-size:14.5px;line-height:1.7;padding:12px 14px}
+table.scene td{font-size:14px;line-height:1.65;padding:12px 14px}
+table.scene td p{margin:0 0 6px}
+table.scene td p:last-child{margin:0}
+table.scene td p b{display:inline-block;min-width:44px;margin-right:8px;color:var(--tab)}
+table.scene td.k .y{display:block;font-weight:500;font-size:12.5px;color:var(--dir);margin-top:4px}
+table.scene td.ask{color:var(--dir)}
 .two{display:grid;grid-template-columns:1fr 1.1fr;gap:40px}
 .two h4{font-size:15px;margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
 .steps{list-style:none;counter-reset:s;margin:0;padding:0}
@@ -157,7 +180,7 @@ table.scene td{font-size:14.5px;line-height:1.7;padding:12px 14px}
 <ul class="toc"></ul>
 
 <!-- 1장 이력서 -->
-<section class="sheet" data-name="제1장 이력서">
+<section class="sheet" data-name="제1장 이력서" data-short="이력서">
 <div class="scroll">
 <div class="pad" data-sec="이력서">
 <div class="cv3">
@@ -207,7 +230,7 @@ table.scene td{font-size:14.5px;line-height:1.7;padding:12px 14px}
 </section>
 
 <!-- 2장 내 정보 -->
-<section class="sheet" data-name="제2장 내 정보">
+<section class="sheet" data-name="제2장 내 정보" data-short="내 정보">
 <div class="scroll">
 <div class="poster" data-sec="표지">
 <div class="spot" aria-hidden="true"></div>
@@ -229,8 +252,19 @@ table.scene td{font-size:14.5px;line-height:1.7;padding:12px 14px}
 <h3>연출 장면</h3>
 <p class="sub">공연 때 쓰던 큐시트 형식으로 정리했습니다.</p>
 <table class="cue scene">
-<tr><th style="width:150px">작품, 장면</th><th>의도</th><th>음향</th><th>조명</th><th>결과</th></tr>
-<tr><td class="k">「임차인」<br>마지막 하이라이트</td><td>마지막 장면에서 관객의 눈물을 끌어낸다. 슬픈 장면에 슬픈 음악과 푸른 조명은 식상하고 관객을 지치게 한다고 봤다.</td><td>우울한 곡 대신 리듬이 튀는 BGM.</td><td>주연 한 명에게만 강한 하이라이트. 주변은 아무것도 보이지 않게 어둡게 두어, 대사와 감정선에만 시선이 가게 했다.</td><td>음악은 애잔하게 받아들여졌고, 객석에서는 배우만 보여 장면에 집중할 수밖에 없었다.</td></tr>
+<tr><th style="width:150px">작품, 장면</th><th style="width:26%">의도</th><th>설계</th><th style="width:22%">결과</th></tr>
+<tr><td class="k">「임차인」<br>마지막 하이라이트<span class="y">2019, 공연</span></td>
+<td>마지막 장면에서 관객의 눈물을 끌어냄. 슬픈 장면에 슬픈 음악과 푸른 조명은 식상하고 관객을 지치게 한다고 판단함.</td>
+<td><p><b>음향</b>너무 우울하지 않은 피아노곡을 선정함. 리듬감으로 장면을 한 번씩 깨 주어 한 장면 안의 대비를 강조하고, 음악 때문에 분위기가 처지지 않아 관객이 덜 지치게 함.</p><p><b>조명</b>주연 한 명에게만 강한 하이라이트. 주변은 아무것도 보이지 않게 어둡게 두어 대사와 감정선에만 시선이 가게 함.</p></td>
+<td>음악은 애잔하게 받아들여졌고, 객석에서는 배우만 보여 장면에 집중할 수밖에 없었음.</td></tr>
+<tr><td class="k">「날 보러 와요」<span class="y">2020, 영상 촬영</span></td>
+<td>코로나 집합금지 명령으로 공연이 불가능해져 영상 촬영으로 전환함.</td>
+<td><p><b>구성</b>논스톱 기법을 활용해 장면들이 끊기지 않고 쭉 이어지게 설계함.</p></td>
+<td class="ask">확인 필요</td></tr>
+<tr><td class="k">「밑바닥에서」<span class="y">2020, 영상 촬영</span></td>
+<td>코로나 집합금지 명령으로 공연이 불가능해져 영상 촬영으로 전환함.</td>
+<td><p><b>각색</b>러시아 원작을 일본 작품 「라쇼몽」과 비슷한 느낌으로, 한국적으로 풀어 표현함.</p><p><b>무대, 조명</b>무대 위에 세트장을 세우고, 한 세트 안에서 조명으로 시간의 변화를 줌.</p></td>
+<td>무대 제작에 들어가는 시간과 인력을 최소화함.</td></tr>
 </table>
 </section>
 <section class="blk" data-sec="지나온 길">
@@ -238,7 +272,7 @@ table.scene td{font-size:14.5px;line-height:1.7;padding:12px 14px}
 <p class="sub">연출을 중심으로 해마다 한 일을 정리했습니다.</p>
 <table class="cue">
 <tr><th style="width:84px">구분</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2023</th><th>2025</th><th>2026</th></tr>
-<tr class="dir"><td class="k">연출</td><td></td><td><span class="em">「임차인」</span> 첫 연출</td><td><span class="em">「날 보러 와요」</span><br><span class="em">「밑바닥에서」</span></td><td><span class="em">「벚꽃동산」</span> 출연과 스태프 약 30명, 2개월, 40석 7회 전석 만석</td><td></td><td></td><td></td></tr>
+<tr class="dir"><td class="k">연출</td><td></td><td><span class="em">「임차인」</span> 첫 연출</td><td><span class="em">「날 보러 와요」</span><br><span class="em">「밑바닥에서」</span><br>코로나로 공연 대신 영상 촬영</td><td><span class="em">「벚꽃동산」</span> 출연과 스태프 약 30명, 2개월, 40석 7회 전석 만석</td><td></td><td></td><td></td></tr>
 <tr><td class="k">기획</td><td></td><td></td><td></td><td>극단 임영씨어터 「하멜린」 대표, 기획, 운영, 정산. 보조금 300만 원, 4회 공연</td><td></td><td></td><td>WHO AM I? (04), 잔향 (09), Aftermath (09 ~ 12), 메모리 엔더 (11)</td></tr>
 <tr><td class="k">배우</td><td>「택시드리벌」</td><td>「그을린 사랑」<br>「필로우맨」</td><td></td><td>「RE:」</td><td></td><td></td><td></td></tr>
 <tr><td class="k">학업, 교육</td><td>가톨릭관동대학교 방송연예학과 입학 (연출전공)</td><td></td><td></td><td></td><td>졸업 (2023.03)</td><td></td><td>디벨로켓 게임 기획 교육과정 (04 ~ 12 수료 예정)</td></tr>
@@ -272,7 +306,7 @@ table.scene td{font-size:14.5px;line-height:1.7;padding:12px 14px}
 </section>
 
 <!-- 3장 프로젝트 -->
-<section class="sheet dark" data-name="제3장 지금까지 한 프로젝트">
+<section class="sheet dark" data-name="제3장 지금까지 한 프로젝트" data-short="프로젝트">
 <div class="scroll">
 <div class="poster" data-sec="표지">
 <div class="spot" aria-hidden="true"></div>
@@ -339,20 +373,21 @@ table.scene td{font-size:14.5px;line-height:1.7;padding:12px 14px}
 
 <script>
 const sheets=[...document.querySelectorAll('.sheet')], N=sheets.length, toc=document.querySelector('.toc');
+function secs(s){return [...s.querySelectorAll('[data-sec]')];}
 sheets.forEach((s,i)=>{
   const head=document.createElement('div'); head.className='head';
-  head.innerHTML=`<div><b>작품</b><span>김준현 포트폴리오</span></div><div><b>장</b><span>${s.dataset.name}</span></div><div><b>장면</b><span class="scn"></span></div><div><b>장</b><span>${i+1} / ${N}</span></div>`;
+  head.innerHTML=`<div><b>작품</b><span>김준현 포트폴리오</span></div><div class="chs"><b>장</b><span>${sheets.map((x,k)=>`<button data-go="${k}" class="${k===i?'on':''}">${k+1}장 ${x.dataset.short}</button>`).join('')}</span></div><div class="pick"><b>장면</b><button class="scn" aria-haspopup="true"></button><ul class="menu">${secs(s).map(e=>`<li><button data-k="${e.dataset.sec}">${e.dataset.sec}</button></li>`).join('')}</ul></div><div><b>장</b><span>${i+1} / ${N}</span></div>`;
   s.prepend(head);
   const sc=s.querySelector('.scroll'); sc.addEventListener('scroll',()=>watch(s),{passive:true});
 });
 let cur=Math.min(N-1,Math.max(0,(parseInt(location.hash.slice(1))||1)-1)), busy=false;
-function secs(s){return [...s.querySelectorAll('[data-sec]')];}
 function watch(s){
   const sc=s.querySelector('.scroll'), r=sc.getBoundingClientRect(), mid=r.top+r.height*0.45;
   let on=secs(s)[0];
   secs(s).forEach(e=>{if(e.getBoundingClientRect().top<=mid)on=e;});
   if(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-2){const all=secs(s);on=all[all.length-1];}
   s.querySelector('.scn').textContent=on.dataset.sec;
+  s.querySelectorAll('.menu button').forEach(b=>b.classList.toggle('on',b.dataset.k===on.dataset.sec));
   s.querySelectorAll('.proj').forEach(p=>p.classList.toggle('lit',p===on));
   toc.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.k===on.dataset.sec));
 }
@@ -375,10 +410,23 @@ function go(t){
 }
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]'); if(g){e.preventDefault();go(+g.dataset.go);return;}
-  const k=e.target.closest('.toc a'); if(k){e.preventDefault();
+  const pk=e.target.closest('.scn'); if(pk){pk.parentNode.classList.toggle('open');return;}
+  const k=e.target.closest('.toc a,.menu button'); if(k){e.preventDefault();
     const s=sheets[cur], el=secs(s).find(x=>x.dataset.sec===k.dataset.k), sc=s.querySelector('.scroll');
     sc.scrollTop+=el.getBoundingClientRect().top-sc.getBoundingClientRect().top-(el.classList.contains('poster')?0:24);}
+  document.querySelectorAll('.pick.open').forEach(x=>x.classList.remove('open'));
 });
+// 장 끝에서 더 내리면 다음 장으로 넘긴다
+let push=0,pushT;
+addEventListener('wheel',e=>{
+  if(busy||cur>=N-1||e.deltaY<=0)return;
+  const sc=sheets[cur].querySelector('.scroll');
+  if(!sc.contains(e.target))return;
+  if(sc.scrollTop+sc.clientHeight<sc.scrollHeight-2){push=0;return;}
+  push+=e.deltaY; clearTimeout(pushT); pushT=setTimeout(()=>push=0,400);
+  sheets[cur].querySelector('.turn').classList.add('ready');
+  if(push>260){push=0;sheets[cur].querySelector('.turn').classList.remove('ready');go(cur+1);}
+},{passive:true});
 paint();
 </script>
 </body>
