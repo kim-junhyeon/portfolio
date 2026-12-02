@@ -312,7 +312,6 @@ css = FONTS + css + '''
 body{font-family:'Pretendard','Noto Sans CJK KR',sans-serif;color:#1B2233;background:#FDFCF8}
 .page{background:#FDFCF8}
 .hdr,.cov{background:#182033;overflow:hidden}
-.hdr::before,.cov::before{content:"";position:absolute;left:10mm;top:0;width:95mm;height:100%;background:linear-gradient(180deg,rgba(255,240,205,.28),rgba(255,240,205,.07) 75%,rgba(255,240,205,0));clip-path:polygon(41% 0,59% 0,100% 100%,0 100%);filter:blur(3px)}
 .cov{position:relative}
 .hdr>*,.cov>*{position:relative}
 .hdr .k,.cov .k{color:#E8A84E;letter-spacing:.12em;font-weight:700}
