@@ -25,20 +25,27 @@ ANALYSES = [
 def acard(a, p):
     return f'''<a class="card" href="{p}{a["href"]}"><div class="thumb">{('<img src="' + p + a["img"] + '" alt="' + a["name"] + '">') if a.get("img") else ('<div class="txt" style="background:' + a["color"] + '">' + a["name"] + '</div>')}</div><div class="c"><div class="tag">{a["tag"]}</div><h4>{a["name"]}</h4><p>{a["hook"]}</p><div class="more">자세히 보기</div></div></a>'''
 
-def head(title, depth, active):
+SCENE = {'memory-ender':'메모리 엔더','aftermath':'Aftermath','echo':'잔향','whoami':'WHO AM I?','analysis':'트릭컬 리바이브 분석'}
+
+def head(title, depth, active, scene=''):
     p = '../' * depth
-    nav = [('index.html#projects', '기획 프로젝트', 'home'), ('index.html#analysis', '게임 분석 및 제안', 'analysis'), ('about.html', '소개', 'about'), ('files/portfolio.pdf?v=1201', 'PDF', 'pdf')]
-    items = ''.join(f'<li><a href="{p}{h}" class="{"on" if k == active else ("navpdf" if k == 'pdf' else "")}" data-nav="{k}"' + (' target="_blank" rel="noopener"' if k == 'pdf' else '') + f'>{t}</a></li>' for h, t, k in nav)
+    nav = [('index.html#1', '이력서', 'resume'), ('index.html#2', '지금까지 한 프로젝트', 'home'), ('index.html#3', '자기소개', 'about')]
+    items = ''.join(f'<li><a href="{p}{h}" class="{"on" if k == active or (active == "analysis" and k == "home") else ""}">{t}</a></li>' for h, t, k in nav)
+    items += f'<li><a class="navpdf" href="{p}files/portfolio.pdf?v=1201" target="_blank" rel="noopener">PDF</a></li>'
     return f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="콘텐츠, 시스템 기획자 김준현 포트폴리오">
-<link rel="stylesheet" href="{p}assets/style.css?v=16"></head><body>
-<nav class="top"><div class="wrap"><a class="brand" href="{p}index.html">김준현<span>게임 기획 포트폴리오</span></a><ul>{items}</ul></div></nav>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{p}assets/style.css?v=20"></head><body class="script">
+<nav class="top"><div class="wrap"><a class="brand" href="{p}index.html#1">김준현</a><ul>{items}</ul></div></nav>
+<main class="desk"><article class="paper">
+<div class="shead"><div><b>작품</b><span>김준현 포트폴리오</span></div><div><b>장</b><span>제2장 지금까지 한 프로젝트</span></div><div><b>장면</b><span>{scene}</span></div><div><a href="{p}index.html#2">목록으로</a></div></div>
 '''
 
 def foot(depth):
     p = '../' * depth
-    return f'''<footer><div class="wrap"><span>김준현, junhyeon.kim.work@gmail.com</span><span><a href="{p}files/portfolio.pdf?v=1201">포트폴리오 PDF</a>, <a href="{GAME}" target="_blank" rel="noopener">메모리 엔더 플레이</a></span></div></footer>
-<script src="{p}assets/site.js?v=9"></script></body></html>'''
+    return f'''</article></main>
+<footer><div class="wrap"><span>김준현, junhyeon.kim.work@gmail.com</span><span><a href="{p}files/portfolio.pdf?v=1201">포트폴리오 PDF</a>, <a href="{GAME}" target="_blank" rel="noopener">메모리 엔더 플레이</a></span></div></footer>
+<script src="{p}assets/site.js?v=10"></script></body></html>'''
 
 def card(pr, p):
     if pr['thumb']:
@@ -59,51 +66,26 @@ def next_block(slug, depth=1):
     cut = lambda t: t if len(t) <= 48 else t[:48] + '…'
     pl = 'PREV PROJECT' if pv[4] == 'NEXT PROJECT' else 'PREV'
     return f'''<section class="next"><div class="wrap"><div class="grid g3">
-<a class="box" href="{p}{pv[1]}"><small>{pl}</small><b>{pv[2]}</b><span>{cut(pv[3])}</span></a>
-<a class="box dark" href="{p}about.html"><small>ABOUT</small><b>이 기획을 한 사람</b><span>연출에서 게임 기획으로, 일하는 방식과 AI 활용 범위</span></a>
-<a class="box" href="{p}{nx[1]}"><small>{nx[4]}</small><b>{nx[2]}</b><span>{cut(nx[3])}</span></a>
+<a class="box" href="{p}{pv[1]}"><small>{'앞 장면' if pl.startswith('PREV') else pl}</small><b>{pv[2]}</b><span>{cut(pv[3])}</span></a>
+<a class="box dark" href="{p}index.html#2"><small>목록</small><b>지금까지 한 프로젝트</b><span>프로젝트 다섯 개를 한눈에</span></a>
+<a class="box" href="{p}{nx[1]}"><small>다음 장면</small><b>{nx[2]}</b><span>{cut(nx[3])}</span></a>
 </div></div></section>'''
 
 def write(path, html):
     if path.startswith('projects/') and '</header>' in html:
         slug = os.path.basename(path)[:-5]
-        html = html.replace('</header>', '</header>' + next_block(slug).replace('class="next"', 'class="next top"'), 1)
-        html = html.replace('<footer', next_block(slug) + '<footer', 1)
+        html = html.replace('</article></main>', next_block(slug) + '</article></main>', 1)
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, 'w', encoding='utf-8').write(html)
 
-# ---------------- 홈 ----------------
-home = head('김준현 | 게임 기획 포트폴리오', 0, 'home') + f'''
-<header class="hero"><div class="wrap">
-<div class="k">GAME DESIGNER | 신입</div>
-<h1>오래 남는 순간은 우연이 아니라 설계입니다.</h1>
-<p class="lead">오래 기억될 한순간, 그 순간까지의 감정과 규칙, 수치를 설계하는 콘텐츠, 시스템 기획자 김준현입니다.</p>
-<div class="video" data-v="memory-ender"><div class="ph"><img src="assets/img/me-chase.jpg" alt=""><div><b style="font-size:20px;color:#fff">메모리 엔더 플레이 영상</b><br>영상 준비 중. 아래 버튼으로 바로 플레이할 수 있습니다</div></div></div>
-<div class="btns"><a class="btn p" href="{GAME}" target="_blank" rel="noopener">메모리 엔더 바로 플레이 (약 5분)</a><a class="btn g" href="projects/memory-ender.html">기획 의도 보기</a></div>
-</div></header>
-<section class="s slider-sec"><div class="wrap">
-<div class="sl-tabs" role="tablist"><button class="sl-tab on" data-i="0" role="tab">기획 프로젝트</button><button class="sl-tab" data-i="1" role="tab">게임 분석 및 제안</button></div>
-<div class="slider" data-home="1">
-<button class="sl-arrow sl-prev" aria-label="이전 칸" data-d="-1"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-<div class="sl-view"><div class="sl-track">
-<div class="sl-panel"><p class="st">카드를 누르면 기획 의도와 설계, 작업 내역을 볼 수 있습니다.</p>
-<div class="cards">{''.join(card(pr, '') for pr in PROJECTS)}</div></div>
-<div class="sl-panel"><p class="st">상용 게임의 시스템과 콘텐츠를 분석하고, 개선안과 새 콘텐츠를 제안합니다. 카드를 누르면 분석과 제안 문서를 볼 수 있습니다.</p>
-<div class="cards">{''.join(acard(a, '') for a in ANALYSES)}</div></div>
-</div></div>
-<button class="sl-arrow sl-next" aria-label="다음 칸" data-d="1"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-</div>
-</div></section>
-<section class="next"><div class="wrap"><div class="grid">
-<a class="box dark" href="about.html"><small>ABOUT</small><b>이 프로젝트들을 만든 사람</b><span>연출 전공에서 게임 기획으로 온 이야기와 일하는 방식</span></a>
-<a class="box" href="files/portfolio.pdf?v=1201" target="_blank" rel="noopener"><small>PDF</small><b>포트폴리오 PDF로 보기</b><span>프로젝트 4개 요약, 8쪽</span></a>
-</div></div></section>
-''' + foot(0)
+# ---------------- 홈: 대본 디자인 원본(_build/home_src.html)에서 만든다 ----------------
+home = open(os.path.join(ROOT, '_build', 'home_src.html'), encoding='utf-8').read()
+home = home.replace('../', '').replace('<meta name="robots" content="noindex">\n', '').replace('(시안 B)', '').replace(' | 게임 기획 포트폴리오 ', ' | 게임 기획 포트폴리오')
 write('index.html', home)
 
 # ---------------- 메모리 엔더 ----------------
-me = head('메모리 엔더 | 김준현', 1, 'home') + f'''
+me = head('메모리 엔더 | 김준현', 1, 'home', SCENE['memory-ender']) + f'''
 <header class="phead"><div class="wrap"><div class="k">PROJECT 01 | 개인 프로젝트, 웹 게임</div><h1>메모리 엔더 (Memory Ender)</h1><p>기억을 지우는 장의사가 장례를 거부한 망자를 쫓아, 마지막 장례를 치른다</p></div></header>
 <section class="s" style="padding-top:28px"><div class="wrap">
 <div class="video" data-v="memory-ender"><div class="ph"><img src="../assets/img/me-funeral.jpg" alt=""><div><b style="font-size:20px;color:#fff">플레이 영상</b><br>영상 준비 중</div></div></div>
@@ -156,7 +138,7 @@ me = head('메모리 엔더 | 김준현', 1, 'home') + f'''
 write('projects/memory-ender.html', me)
 
 # ---------------- Aftermath ----------------
-af = head('Aftermath | 김준현', 1, 'home') + '''
+af = head('Aftermath | 김준현', 1, 'home', SCENE['aftermath']) + '''
 <header class="phead"><div class="wrap"><div class="k">PROJECT 02 | 5인 팀, Unity</div><h1>Aftermath</h1><p>3인 온라인 협동 타워 디펜스 (2026.09 ~ 12)</p></div></header>
 <section class="s" style="padding-top:28px"><div class="wrap">
 
@@ -230,7 +212,7 @@ af = head('Aftermath | 김준현', 1, 'home') + '''
 write('projects/aftermath.html', af)
 
 # ---------------- 잔향 ----------------
-ec = head('잔향 | 김준현', 1, 'home') + '''
+ec = head('잔향 | 김준현', 1, 'home', SCENE['echo']) + '''
 <header class="phead"><div class="wrap"><div class="k">PROJECT 03 | 개인 프로젝트, Unity 6</div><h1>잔향 (Echo)</h1><p>"10초 전의 내가 지금의 동료가 된다", 시간 루프 퍼즐 플랫포머 (2026.09.11 ~ 09.18)</p></div></header>
 <section class="s" style="padding-top:28px"><div class="wrap">
 <div class="video" data-v="echo"><div class="ph" style="background:#3A4F7A"><div><b style="font-size:20px;color:#fff">잔향 플레이 영상</b><br>영상 준비 중</div></div></div>
@@ -258,7 +240,7 @@ ec = head('잔향 | 김준현', 1, 'home') + '''
 write('projects/echo.html', ec)
 
 # ---------------- WHO AM I ----------------
-wa = head('WHO AM I? | 김준현', 1, 'home') + '''
+wa = head('WHO AM I? | 김준현', 1, 'home', SCENE['whoami']) + '''
 <header class="phead"><div class="wrap"><div class="k">PROJECT 04 | 5인 팀, 비주얼 노벨</div><h1>WHO AM I?</h1><p>감정 곡선 레벨 설계</p></div></header>
 <section class="s" style="padding-top:28px"><div class="wrap">
 <h3 style="margin-top:0">WHO AM I?: 추리 미스터리 비주얼 노벨 (5인 팀, 1주, 2026.04)</h3>
@@ -290,63 +272,11 @@ wa = head('WHO AM I? | 김준현', 1, 'home') + '''
 write('projects/whoami.html', wa)
 
 # ---------------- 소개 ----------------
-ab = head('소개 | 김준현', 0, 'about') + f'''
-<header class="phead"><div class="wrap"><div class="k">ABOUT</div><h1>김준현</h1><p>오래 남는 순간은 우연이 아니라 설계입니다.</p></div></header>
-<section class="s"><div class="wrap"><div class="about">
-<img class="ph" src="assets/img/photo.png" alt="김준현">
-<div>
-<p style="font-size:18px;color:var(--navy);font-weight:700">'플레이어가 이 순간 무엇을 느껴야 하는가'부터 정하고, 그 감정이 생기도록 규칙과 레벨을 거꾸로 짭니다.</p>
-<p>방송연예학과에서 연극 연출을 하며, 한 장면의 감정을 위해 조명과 음향의 타이밍, 배우의 동선을 계속 연구했습니다. 그 경험을 플레이어가 직접 움직이는 게임에서 쓰고 싶어 게임 기획을 시작했습니다.</p>
-<div class="chips"><span class="chip">감정 곡선 기반 레벨 설계</span><span class="chip">직접 플레이로 검증하는 튜닝</span><span class="chip">연출 전공의 장면 구성 감각</span><span class="chip">AI와 함께 끝까지 구현</span></div>
-<div class="btns"><a class="btn n" href="files/portfolio.pdf?v=1201">포트폴리오 PDF</a><a class="btn o" href="mailto:junhyeon.kim.work@gmail.com">junhyeon.kim.work@gmail.com</a></div>
-</div></div>
-
-<h3>걸어온 길</h3>
-<div class="tl">
-<div><b>2026.04 ~ 12</b> 디벨로켓(경일게임아카데미) 게임 기획 교육과정 (2026.12 수료 예정): Aftermath, 잔향, WHO AM I?</div>
-<div><b>2025.11 ~ 2026.03</b> 오진양행 서비스사업부: 커피머신 방문 수리, 점검 및 고장 원인 진단</div>
-<div><b>2023.03</b> 가톨릭관동대학교 방송연예학과 연출전공 학사 졸업</div>
-<div><b>2021</b> 정기공연 '벚꽃동산' 연출, 30명, 2개월, 40석 7회 전석 만석 / 극단 임영씨어터 대표로 '하멜린' 기획, 운영, 정산</div>
-<div><b>2019</b> 정기공연 '임차인' 첫 연출 (7회)</div>
-</div>
-
-<h3>일하는 방식</h3>
-<table><tr><th style="width:18%">단계</th><th>방식</th></tr>
-<tr><td>규칙부터</td><td>작업 방향을 정하는 세션을 먼저 열어 규칙 문서를 만들고, Claude 프로젝트에 넣어 둔다</td></tr>
-<tr><td>동기화</td><td>팀 작업은 깃허브, Jira, Confluence에서 읽어 와 진행 상황부터 맞춘다. 팀원 작업물을 건드리지 않도록 절차를 스킬로 고정</td></tr>
-<tr><td>토론</td><td>내 초안을 주고 이유와 안 되는 점을 반론하게 한 뒤 결정한다</td></tr>
-<tr><td>검증</td><td>간단히 구현해 직접 플레이하며 조정한다. 재미와 감정은 내가 판단한다</td></tr></table>
-
-<h3>AI 활용 범위</h3>
-<table><tr><th style="width:18%">결과물</th><th style="width:40%">본인</th><th>AI (Claude)</th></tr>
-<tr><td>메모리 엔더</td><td>기획, 설계, 튜닝 결정, 플레이 테스트</td><td>코드, 사운드 합성, 문구, 문서 초안</td></tr>
-<tr><td>잔향</td><td>기획, 레벨 디자인, 수치 밸런싱</td><td>시스템, 기믹 코드</td></tr>
-<tr><td>Aftermath</td><td>콘텐츠 기획, 방향 결정, 검토, 수정</td><td>문서 초안, 검산, 충돌 확인</td></tr>
-<tr><td>이 사이트</td><td>구성, 내용 결정</td><td>페이지 코드, 내용 정리</td></tr></table>
-
-<h3>도구</h3>
-<div class="chips"><span class="chip">Unity 6</span><span class="chip">VS Code</span><span class="chip">Visual Studio</span><span class="chip">Git</span><span class="chip">Claude, Claude Code</span><span class="chip">Jira</span><span class="chip">Confluence</span><span class="chip">Notion</span><span class="chip">Excel</span><span class="chip">PowerPoint</span></div>
-</div></section>
-
-<section class="s alt"><div class="wrap">
-<h2 class="t">기획과 분석 다시 보기</h2><p class="st">궁금한 기획과 분석을 골라 의도와 설계 과정을 확인해 보세요.</p>
-<div class="sl-tabs" role="tablist"><button class="sl-tab on" data-i="0" role="tab">기획 프로젝트</button><button class="sl-tab" data-i="1" role="tab">게임 분석 및 제안</button></div>
-<div class="slider">
-<button class="sl-arrow sl-prev" aria-label="이전 칸" data-d="-1"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-<div class="sl-view"><div class="sl-track">
-<div class="sl-panel"><p class="st">카드를 누르면 기획 의도와 설계, 작업 내역을 볼 수 있습니다.</p>
-<div class="cards">{''.join(card(pr, '') for pr in PROJECTS)}</div></div>
-<div class="sl-panel"><p class="st">상용 게임의 시스템과 콘텐츠를 분석하고, 개선안과 새 콘텐츠를 제안합니다. 카드를 누르면 분석과 제안 문서를 볼 수 있습니다.</p>
-<div class="cards">{''.join(acard(a, '') for a in ANALYSES)}</div></div>
-</div></div>
-<button class="sl-arrow sl-next" aria-label="다음 칸" data-d="1"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-
-</div></section>
-''' + foot(0)
+ab = '''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=index.html#3"><title>자기소개 | 김준현</title></head><body><a href="index.html#3">자기소개로 이동</a></body></html>'''
 write('about.html', ab)
 
 # ---------------- 게임 분석 ----------------
-an = head('게임 분석 및 제안 | 김준현', 0, 'analysis') + '''
+an = head('트릭컬 리바이브 분석 | 김준현', 0, 'analysis', SCENE['analysis']) + '''
 <header class="phead"><div class="wrap"><div class="k">GAME ANALYSIS &amp; PROPOSAL</div><h1>게임 분석 및 제안</h1><p>상용 게임의 시스템과 콘텐츠를 분석하고, 개선안과 새 콘텐츠를 제안합니다.</p></div></header>
 <section class="s"><div class="wrap">
 <h2 class="t">트릭컬 리바이브 분석과 개선 제안</h2>
@@ -359,6 +289,6 @@ an = head('게임 분석 및 제안 | 김준현', 0, 'analysis') + '''
 <a class="card" href="files/trickcal/trickcal-fatima-proposal.pdf" target="_blank" rel="noopener"><div class="thumb"><img src="assets/img/tc-fatima.jpg" alt="트릭컬 파티마 적용 제안"></div><div class="c"><div class="tag">별첨 | PDF 4쪽</div><h4>트릭컬 파티마 적용 제안</h4><p>리바이브 복귀 동선 분석에서 나온 세 가지 제안. 트릭컬 파티마 정보는 공개된 기사와 티저를 기준으로 했으며 확정된 내용이 아니다.</p><div class="more">PDF 보기</div></div></a>
 </div>
 </div></section>
-''' + next_block('analysis', 0) + foot(0)
+''' + foot(0).replace('</article></main>', next_block('analysis', 0) + '</article></main>', 1)
 write('analysis.html', an)
 print('ok')
