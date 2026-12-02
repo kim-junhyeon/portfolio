@@ -196,6 +196,7 @@ table.scene td.ask{color:var(--dir)}
 .dark .pad{padding-top:40px}
 .part{color:#9A96A3;font-size:14px;font-weight:700;margin:0 0 14px}
 .proj{display:grid;grid-template-columns:1.05fr 1fr;background:var(--paper);margin:0 0 40px;height:450px;filter:brightness(.42) saturate(.7);transition:filter .5s ease,box-shadow .5s ease}
+.proj{cursor:pointer}
 .proj.lit,.proj:hover{filter:none;box-shadow:0 0 0 1px rgba(255,244,220,.5),0 0 90px 10px rgba(255,244,220,.16)}
 .proj .pic{background:#111;height:450px}
 .proj .pic img{width:100%;height:100%;object-fit:cover;display:block}
@@ -372,7 +373,7 @@ table.play th:nth-child(2),table.play td:nth-child(2),table.play th:nth-child(3)
 </div>
 </article>
 <p class="part">분석 및 제안</p>
-<article class="proj" data-sec="트릭컬 리바이브">
+<article class="proj" data-sec="트릭컬 리바이브 분석">
 <div class="pic"><img src="../assets/img/tc-main.png" alt="트릭컬 리바이브 메인 화면"></div>
 <div class="txt">
 <small>분석 및 제안</small><h3>트릭컬 리바이브 분석과 개선 제안</h3><p class="k">트릭컬 리바이브 (에피드게임즈)</p>
@@ -573,6 +574,9 @@ function go(t,atEnd){
 }
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]'); if(g){e.preventDefault();go(+g.dataset.go);return;}
+  const pc=e.target.closest('.proj'); if(pc&&!e.target.closest('a,button')&&!MOBILE.matches){
+    const s=sheets[cur], sc=s.querySelector('.scroll'), t=topOf(pc,sc), h=pc.offsetHeight;
+    sc.scrollTop = h<sc.clientHeight ? t-(sc.clientHeight-h)/2 : t-24; picked=pc; pickedAt=performance.now(); watch(s); return;}
   const k=e.target.closest('.toc a,.scs button'); if(k){e.preventDefault();
     const s=sheets[cur], el=secs(s).find(x=>x.dataset.sec===k.dataset.k), sc=s.querySelector('.scroll');
     const t=topOf(el,sc), h=el.offsetHeight;
