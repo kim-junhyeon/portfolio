@@ -86,7 +86,6 @@ main{max-width:900px;margin:0 auto;padding:18px 20px 12px}
   .wall{padding:18px 14px}
 }
 footer{max-width:900px;margin:0 auto;padding:6px 20px 32px;font-size:13px;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -141,8 +140,7 @@ const QUESTS = [
 ];
 let day=1, done=[], cur=null;
 const list=document.getElementById("list");
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const wait = ms => new Promise(r=>setTimeout(r, reduce?0:ms));
+const wait = ms => new Promise(r=>setTimeout(r, ms));
 
 function build(){
   list.innerHTML="";

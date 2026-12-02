@@ -287,7 +287,8 @@ an = head('트릭컬 리바이브 분석 | 김준현', 0, 'analysis', SCENE['ana
 <tr><td class="h">근거</td><td>11/27 플레이 녹화 19분 12초(구간과 알림 수 측정), 12/1 하루 루틴 실측(스톱워치로 항목별 시간과 막힌 시간 기록)</td></tr></table>
 <div class="cards">
 <a class="card" href="files/trickcal/trickcal-revive-analysis-v0.1.pdf" target="_blank" rel="noopener"><div class="thumb"><img src="assets/img/tc-analysis.jpg" alt="트릭컬 리바이브 분석과 개선 제안"></div><div class="c"><div class="tag">분석 문서 | PDF 8쪽 | v0.1</div><h4>트릭컬 리바이브 분석과 개선 제안</h4><p>복귀 콘텐츠는 유저가 다시 해 볼 동기를 이끌어 내지만, 그 뒤 메인 화면의 같은 모양 알림과 우선순위 없는 할 일이 그 동기를 다시 고민으로 바꿔 몰입을 끊는다.</p><div class="more">PDF 보기</div></div></a>
-<a class="card" href="files/trickcal/trickcal-fatima-proposal.pdf" target="_blank" rel="noopener"><div class="thumb"><img src="assets/img/tc-fatima.jpg" alt="트릭컬 파티마 적용 제안"></div><div class="c"><div class="tag">별첨 | PDF 4쪽</div><h4>트릭컬 파티마 적용 제안</h4><p>리바이브 복귀 동선 분석에서 나온 세 가지 제안. 트릭컬 파티마 정보는 공개된 기사와 티저를 기준으로 했으며 확정된 내용이 아니다.</p><div class="more">PDF 보기</div></div></a>
+<a class="card" href="files/trickcal/trickcal-fatima-proposal.pdf?v=1202" target="_blank" rel="noopener"><div class="thumb"><img src="assets/img/tc-fatima.jpg" alt="트릭컬 파티마 적용 제안"></div><div class="c"><div class="tag">별첨 | PDF 4쪽</div><h4>트릭컬 파티마 적용 제안</h4><p>리바이브 복귀 동선 분석에서 나온 세 가지 제안. 트릭컬 파티마 정보는 공개된 기사와 티저를 기준으로 했으며 확정된 내용이 아니다.</p><div class="more">PDF 보기</div></div></a>
+<a class="card" href="files/trickcal/demo/" target="_blank" rel="noopener"><div class="thumb"><img src="assets/img/tc-whiteboard.png" alt="화이트보드 데모"></div><div class="c"><div class="tag">데모 | 브라우저에서 바로</div><h4>파티마 적용 제안 데모 (화이트보드)</h4><p>제안한 화면 흐름을 문서로만 설명하지 않고, 직접 만든 데모로 보여 줍니다. 1번부터 할 일을 끝내면 줄이 그어지고, 다 끝내면 "오늘 할 일 끝!"이 적힙니다.</p><div class="more">데모 해 보기</div></div></a>
 </div>
 </div></section>
 ''' + foot(0).replace('</article></main>', next_block('analysis', 0) + '</article></main>', 1)
