@@ -10,159 +10,157 @@
 <style>
 :root{--desk:#2B2A2E;--paper:#FDFDFB;--ink:#1D1C20;--dir:#7A7684;--tab:#C8372D;--line:#E4E2E7;--note:#FFF3A8}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-[id]{scroll-margin-top:84px}
-body{margin:0;background:var(--desk);font-family:Pretendard,sans-serif;color:var(--ink);word-break:keep-all;line-height:1.6}
+html,body{height:100%}
+body{margin:0;background:var(--desk);font-family:Pretendard,sans-serif;color:var(--ink);word-break:keep-all;line-height:1.6;overflow:hidden}
 a{color:inherit}
-a:focus-visible{outline:3px solid #FF8A7A;outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid #FF8A7A;outline-offset:3px}
 
-nav.top{position:sticky;top:0;z-index:10;background:var(--desk);border-bottom:1px solid #3d3c42}
-nav.top .w{max-width:1120px;margin:0 auto;padding:0 32px;height:60px;display:flex;align-items:center;justify-content:space-between}
+nav.top{position:relative;z-index:20;height:60px;background:var(--desk);border-bottom:1px solid #3d3c42}
+nav.top .w{max-width:1320px;margin:0 auto;padding:0 32px;height:60px;display:flex;align-items:center;justify-content:space-between}
 nav.top .brand{color:#fff;font-weight:700;text-decoration:none;font-size:17px}
 nav.top ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
 nav.top a{color:#fff;font-weight:700;text-decoration:none;font-size:16px}
 nav.top a.on{color:#FF8A7A}
 
-.tabs{position:fixed;top:140px;left:calc(50% + 430px);z-index:9;display:flex;flex-direction:column;gap:8px}
+/* 무대: 가로 대본 한 묶음 */
+.stage{height:calc(100% - 60px);display:flex;align-items:center;justify-content:center}
+.bundle{position:relative;perspective:2400px;perspective-origin:50% 0;width:min(1240px,90vw,calc((100vh - 130px) * 1.6));aspect-ratio:16/10}
+.bundle::before,.bundle::after{content:"";position:absolute;left:6px;right:6px;bottom:-6px;height:100%;background:#E9E7E2;z-index:0;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.bundle::after{left:12px;right:12px;bottom:-11px;background:#D9D6CF;z-index:-1}
+.bind{position:absolute;left:-4px;right:-4px;top:-10px;height:16px;background:#141216;z-index:60;border-radius:3px}
+.bind::before,.bind::after{content:"";position:absolute;top:4px;width:44px;height:8px;border-radius:4px;background:linear-gradient(#cfcfd4,#8d8c93)}
+.bind::before{left:22%}.bind::after{right:22%}
+
+.sheet{position:absolute;inset:0;background:var(--paper);display:flex;flex-direction:column;transform-origin:50% 0;backface-visibility:hidden;visibility:hidden;z-index:1}
+.sheet.cur{visibility:visible;z-index:5}
+.sheet.under{visibility:visible;z-index:4}
+.sheet.lift{visibility:visible;z-index:6;animation:lift .75s cubic-bezier(.45,.05,.35,1) forwards}
+.sheet.drop{visibility:visible;z-index:6;animation:drop .75s cubic-bezier(.45,.05,.35,1) forwards}
+@keyframes lift{0%{transform:rotateX(0)}100%{transform:rotateX(115deg)}}
+@keyframes drop{0%{transform:rotateX(115deg)}100%{transform:rotateX(0)}}
+.sheet .shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9}
+.sheet.under .shade{animation:shade .75s ease forwards}
+.sheet.under.back .shade{animation:unshade .75s ease forwards}
+@keyframes shade{0%{opacity:.35}100%{opacity:0}}
+@keyframes unshade{0%{opacity:0}100%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.sheet.lift,.sheet.drop{animation-duration:.01s}.sheet.under .shade{animation:none}}
+
+/* 큐시트 머리줄 */
+.head{display:grid;grid-template-columns:150px 1fr 1fr 96px;border-bottom:2px solid var(--ink);font-size:13px;flex:none}
+.head div{padding:10px 16px 8px;border-right:1px solid var(--line)}
+.head div:last-child{border-right:0;text-align:right}
+.head b{display:block;font-size:11px;color:var(--dir);font-weight:600}
+.head span{font-weight:700}
+.body{flex:1;min-height:0;overflow:auto;padding:30px 44px 20px}
+.foot{flex:none;display:flex;justify-content:space-between;padding:8px 16px 10px;border-top:1px dashed #C9C6CF;font-size:12.5px;color:var(--dir)}
+.foot button{all:unset;cursor:pointer;color:var(--tab);font-weight:700}
+
+/* 장 탭: 묶음 오른쪽 */
+.tabs{position:absolute;top:40px;right:-46px;z-index:2;display:flex;flex-direction:column;gap:8px}
 .tabs a{display:block;width:46px;padding:14px 0;writing-mode:vertical-rl;text-align:center;text-decoration:none;font-weight:700;font-size:15px;color:#fff;background:#4A4850;border-radius:0 6px 6px 0}
 .tabs a.on{background:var(--tab)}
 
-.desk{padding:56px 0 80px;display:flex;flex-direction:column;align-items:center;gap:48px}
-.page{position:relative;width:860px;background:var(--paper);padding:72px 96px 80px 96px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+/* 1장 이력서 */
+.cv3{display:grid;grid-template-columns:230px 1fr 1fr;gap:34px;height:100%}
+.me img{width:150px;border-radius:4px;display:block}
+.me h1{font-family:'Gowun Batang',serif;font-size:44px;margin:14px 0 0;line-height:1.1}
+.me .role{margin:4px 0 14px;font-size:14.5px;color:var(--dir)}
+.me .tagline{font-family:'Gowun Batang',serif;font-size:19px;font-weight:700;line-height:1.45;margin:0 0 8px}
+.me p{font-size:13.5px;margin:0 0 14px;color:#4A4752}
+.me .links{font-size:13.5px;line-height:1.9}
+.me .links a{text-decoration:none;font-weight:600}
+.me .links a:hover{text-decoration:underline}
+.col h4{font-size:14px;margin:0 0 6px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.col dl{display:grid;grid-template-columns:108px 1fr;gap:3px 10px;font-size:13.5px;margin:0 0 12px;line-height:1.45}
+.col dt{color:var(--dir);font-size:12.5px;padding-top:1px;white-space:nowrap}
+.col dd{margin:0}
+.col dd span{display:block;color:var(--dir);font-size:12.5px}
 
-.title{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:34px}
-.title h1,.title h2{font-family:'Gowun Batang',serif;font-size:56px;margin:0;line-height:1.05}
-.title h2{font-size:44px}
-.title .act{font-family:'Gowun Batang',serif;font-size:22px;color:var(--tab);margin-bottom:6px}
-.title .meta{text-align:right;font-size:14px;color:var(--dir);line-height:1.7}
-.cast{display:grid;grid-template-columns:110px 1fr;gap:6px 0;font-size:15px;margin:0 0 36px}
-.cast dt{color:var(--dir)}
-.cast dd{margin:0}
-
-.dir{font-family:'Gowun Batang',serif;color:var(--dir);font-size:17px;line-height:1.8;margin:28px 0 28px 110px}
-.line{display:grid;grid-template-columns:110px 1fr;margin:0 0 26px}
-.line .who{font-weight:700;font-size:16px;padding-top:6px}
-.line .say{font-family:'Gowun Batang',serif;font-size:21px;line-height:1.75}
-.line .say.big{font-size:38px;line-height:1.35;font-weight:700}
-.line .say .n{display:block;font-family:Pretendard,sans-serif;font-size:15px;color:var(--dir);margin-top:6px;line-height:1.6}
-.next{margin:44px 0 0 0;padding-top:20px;border-top:1px dashed #C9C6CF;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.next span{font-family:'Gowun Batang',serif;color:var(--dir)}
-.next a{font-weight:700;color:var(--tab);text-decoration:none;font-size:17px;white-space:nowrap}
-
-.note{background:var(--note);padding:14px 16px;font-size:14px;line-height:1.65;box-shadow:0 6px 12px rgba(0,0,0,.12)}
-.note b{display:block;margin-bottom:4px;font-size:13px}
-.page .note.side{position:absolute;left:-250px;top:430px;width:190px;transform:rotate(-2deg)}
-
-.doc{position:relative;border:1px solid var(--line);border-top:6px solid var(--ink);background:#fff;margin:0 0 40px}
-.doc .hd{display:flex;justify-content:space-between;align-items:baseline;padding:16px 22px 12px;border-bottom:1px solid var(--line)}
-.doc .hd small{color:var(--dir);font-size:13px}
-.doc h3{margin:0;font-size:24px}
-.doc .hd .k{font-size:14px;color:var(--dir)}
-.doc img{width:100%;height:250px;object-fit:cover;display:block}
-.doc .bd{display:grid;grid-template-columns:200px 1fr;gap:22px;padding:20px 22px 22px}
-.doc .bd .note{transform:rotate(-1.5deg);margin-top:-46px;position:relative;align-self:start}
-.doc dl{display:grid;grid-template-columns:72px 1fr;gap:6px 12px;font-size:15px;margin:0 0 14px}
-.doc dt{color:var(--dir)}
-.doc dd{margin:0}
-.part{font-size:15px;margin:8px 0 18px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
-.part:not(:first-of-type){margin-top:56px}
-.docs{margin-top:6px;display:flex;flex-direction:column;gap:4px}
-.docs>b{display:block;font-size:13px;color:var(--dir);font-weight:600}
-.docs ul{list-style:none;margin:0;padding:0;font-size:14.5px;line-height:1.9}
-.docs ul.many{columns:2;column-gap:20px;font-size:14px}
-.docs li a{text-decoration:none;font-weight:600}
-.docs li a:hover{text-decoration:underline}
-.docs li.pg a{color:var(--tab)}
-.docs li .demo{display:block;margin:2px 0 6px 14px;padding-left:10px;border-left:2px solid var(--tab);font-size:13.5px;line-height:1.6;color:#4A4752}
-.docs li .demo a{color:var(--tab)}
-.doc .bd .go{display:inline-block;margin-top:10px}
-.doc .go{font-weight:700;color:var(--tab);text-decoration:none;font-size:15px}
-.doc .go:hover{text-decoration:underline}
-
-.cv{display:grid;grid-template-columns:180px 1fr;gap:34px}
-.cv img{width:100%;border-radius:4px;display:block}
-.cv .me{font-size:14px;margin-top:12px;line-height:1.7}
-.cv table{width:100%;border-collapse:collapse;font-size:15px}
-.cv th{text-align:left;width:96px;vertical-align:top;color:var(--dir);font-weight:600;padding:12px 0;border-bottom:1px solid var(--line)}
-.cv td{padding:12px 0;border-bottom:1px solid var(--line)}
-.cv td span{color:var(--dir)}
-.cvp .role{margin:8px 0 0;font-size:16px;color:var(--dir)}
-.cvp .meta a{text-decoration:none}
-.cvp .meta a:hover{text-decoration:underline}
-.intro{display:grid;grid-template-columns:150px 1fr;gap:28px;margin:0 0 34px;padding-bottom:30px;border-bottom:1px solid var(--line)}
-.intro img{width:150px;border-radius:4px;display:block}
-.intro p{margin:0 0 10px;font-size:15.5px}
-.intro .tagline{font-family:'Gowun Batang',serif;font-size:26px;font-weight:700;line-height:1.35;margin-bottom:12px}
-.intro .about{color:#4A4752}
-.intro .str{font-size:14.5px;color:#4A4752}
-.intro .str b{color:var(--ink);margin-right:10px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px}
-.cols h4{font-size:15px;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
-.cols dl{display:grid;grid-template-columns:118px 1fr;gap:8px 12px;font-size:14.5px;margin:0 0 26px}
-.cols dt{color:var(--dir);font-size:13px;padding-top:2px;white-space:nowrap}
-.cols dd{margin:0}
-.cols dd span{display:block;color:var(--dir);font-size:13.5px}
-.info .blk{margin:0 0 36px}
-.info h4{font-size:15px;margin:0 0 12px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
-.info .story{font-family:'Gowun Batang',serif;font-size:21px;line-height:1.8;margin:0}
-.hist{list-style:none;margin:0;padding:0}
-.hist li{display:grid;grid-template-columns:80px 1fr;padding:12px 0;border-bottom:1px solid var(--line)}
-.hist li.g{border-top:2px solid var(--ink)}
-.hist .y{font-family:'Gowun Batang',serif;font-size:19px;font-weight:700}
-.hist p{margin:0 0 4px;font-size:15px;color:#4A4752}
-.hist p:last-child{margin:0}
-.hist p.d{color:var(--ink);font-weight:600}
-.hist i{font-style:normal;display:inline-block;width:64px;font-size:13px;color:var(--dir);font-weight:500}
-.hist p.d i{color:var(--tab);font-weight:700}
-.steps{list-style:none;counter-reset:s;margin:0;padding:0}
-.steps li{counter-increment:s;display:grid;grid-template-columns:34px 96px 1fr;gap:0 10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
-.steps li::before{content:counter(s);font-family:'Gowun Batang',serif;color:var(--tab);font-size:17px}
-.sc{display:grid;grid-template-columns:64px 1fr;gap:10px 14px;margin:0;font-size:15.5px;line-height:1.7}
-.sc dt{font-weight:700;color:var(--tab)}
-.sc dd{margin:0}
-.ai{width:100%;border-collapse:collapse;font-size:15px}
-.ai th{text-align:left;color:var(--dir);font-weight:600;font-size:13.5px;padding:0 10px 8px 0}
-.ai td{padding:11px 10px 11px 0;border-top:1px solid var(--line);vertical-align:top}
-.ai td:first-child{font-weight:700;width:120px}
-.end{margin:40px 0 0 110px;font-family:'Gowun Batang',serif;color:var(--dir);font-size:17px}
-
-/* 장 표지: 공연 포스터 */
-.poster{margin:-72px -96px 40px;background:#141216;color:#fff;padding:56px 96px 40px;position:relative;overflow:hidden}
-.poster .pnum{position:absolute;right:56px;top:-34px;font-family:Pretendard,sans-serif;font-weight:900;font-size:260px;line-height:1;color:#C8372D}
-.poster .ptitle{position:relative;font-weight:900;font-size:76px;line-height:1.02;letter-spacing:-.02em;max-width:9em}
-.poster .pline{position:relative;margin:14px 0 40px;font-family:'Gowun Batang',serif;font-size:20px;color:#E6E1DA}
-.credits{position:relative;display:grid;grid-template-columns:52px 1fr;gap:4px 14px;margin:0;padding-top:16px;border-top:1px solid rgba(255,255,255,.3);font-size:13.5px}
+/* 장 표지 */
+.sheet.poster{background:#141216;color:#fff}
+.sheet.poster .head{border-color:#C8372D;color:#fff}
+.sheet.poster .head div{border-color:#3d3c42}
+.sheet.poster .foot{border-color:#3d3c42;color:#9A96A3}
+.poster .body{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:end;padding:56px 64px 44px}
+.poster .chap{font-family:'Gowun Batang',serif;color:#C8372D;font-size:22px;margin-bottom:10px}
+.poster .ptitle{font-weight:900;font-size:84px;line-height:1.02;letter-spacing:-.02em}
+.poster .pline{margin:16px 0 0;font-family:'Gowun Batang',serif;font-size:21px;color:#E6E1DA}
+.poster .say{font-family:'Gowun Batang',serif;font-size:19px;line-height:1.75;color:#F3EFE9;margin:0 0 26px}
+.poster .say b{display:block;font-family:Pretendard,sans-serif;font-size:13px;color:#C8372D;margin-bottom:4px}
+.credits{display:grid;grid-template-columns:52px 1fr;gap:4px 14px;margin:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.3);font-size:13.5px}
 .credits dt{color:#C8372D;font-weight:700}
 .credits dd{margin:0;color:#D8D3CC}
-/* 장마다 대사 한 줄 */
-.one{display:grid;grid-template-columns:96px 1fr;margin:0 0 40px;padding-bottom:30px;border-bottom:1px solid var(--line)}
-.one .who{font-weight:800;font-size:15px;padding-top:6px}
-.one p{margin:0;font-family:'Gowun Batang',serif;font-size:22px;line-height:1.75}
+
+/* 큐시트 표 */
+h3.sh{font-size:22px;margin:0 0 4px}
+p.sub{margin:0 0 18px;color:var(--dir);font-size:14px}
+table.cue{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+table.cue th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:8px 10px;font-size:13px}
+table.cue td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;line-height:1.55}
+table.cue td.k{font-weight:700;background:#F4F2EE;width:84px}
+table.cue tr.dir td{background:#FBEDEB}
+table.cue tr.dir td.k{background:#C8372D;color:#fff}
+table.cue .em{font-weight:700}
+.scene td{font-size:14.5px;line-height:1.7;padding:14px 14px}
+
+/* 일하는 방식 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.two h4{font-size:15px;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:26px 74px 1fr;gap:0 8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.steps li::before{content:counter(s);font-family:'Gowun Batang',serif;color:var(--tab);font-size:16px}
+.ai{width:100%;border-collapse:collapse;font-size:14px}
+.ai th{text-align:left;color:var(--dir);font-weight:600;font-size:13px;padding:0 10px 8px 0}
+.ai td{padding:10px 10px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+.ai td:first-child{font-weight:700;width:96px}
+
+/* 3장 기획서 */
+.proj .body{padding:0;display:grid;grid-template-columns:1.05fr 1fr}
+.proj .pic{position:relative;background:#111}
+.proj .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.proj .txt{padding:28px 40px 22px;display:flex;flex-direction:column;overflow:auto}
+.proj small{color:var(--dir);font-size:13px}
+.proj h3{margin:2px 0 2px;font-size:30px}
+.proj .k{color:var(--dir);font-size:13.5px;margin:0 0 16px}
+.note{background:var(--note);padding:13px 15px;font-size:14px;line-height:1.65;box-shadow:0 6px 12px rgba(0,0,0,.12);transform:rotate(-1deg);margin:0 0 18px}
+.note b{display:block;margin-bottom:3px;font-size:12.5px}
+.proj dl{display:grid;grid-template-columns:52px 1fr;gap:6px 12px;font-size:14.5px;margin:0 0 18px}
+.proj dt{color:var(--dir)}
+.proj dd{margin:0}
+.acts{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 18px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:#fff}
+.btn.line{background:none;color:var(--ink)}
+.btn:hover{background:var(--tab);border-color:var(--tab);color:#fff}
+.demo{margin:0 0 16px;padding-left:12px;border-left:3px solid var(--tab);font-size:14px;line-height:1.6;color:#4A4752}
+.demo a{color:var(--tab);font-weight:700;text-decoration:none}
+.end{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center}
+.end .fin{font-family:'Gowun Batang',serif;font-size:56px;font-weight:700}
+.end p{color:var(--dir);margin:6px 0 24px}
 </style>
 </head>
 <body>
-<nav class="top"><div class="w"><a class="brand" href="#act1">김준현</a>
-<ul><li><a href="#act1">이력서</a></li><li><a href="#act2">내 정보</a></li><li><a href="#act3">지금까지 한 프로젝트</a></li></ul></div></nav>
+<nav class="top"><div class="w"><a class="brand" href="#1" data-go="0">김준현</a>
+<ul><li><a href="#1" data-go="0">이력서</a></li><li><a href="#2" data-go="1">내 정보</a></li><li><a href="#6" data-go="5">지금까지 한 프로젝트</a></li></ul></div></nav>
 
-<div class="tabs"><a href="#act1">1장 이력서</a><a href="#act2">2장 내 정보</a><a href="#act3">3장 프로젝트</a></div>
+<main class="stage">
+<div class="bundle" id="bundle">
+<div class="bind" aria-hidden="true"></div>
+<div class="tabs"><a href="#1" data-go="0">1장 이력서</a><a href="#2" data-go="1">2장 내 정보</a><a href="#6" data-go="5">3장 프로젝트</a></div>
 
-<main class="desk">
-
-<article class="page cvp" id="act1">
-<div class="title">
-<div><div class="act">제1장 이력서</div><h1>김준현</h1><p class="role">게임 기획 (콘텐츠, 시스템) 신입</p></div>
-<div class="meta"><a href="mailto:junhyeon.kim.work@gmail.com">junhyeon.kim.work@gmail.com</a><br><a href="../files/portfolio.pdf?v=1201" target="_blank" rel="noopener">포트폴리오 PDF</a></div>
-</div>
-<div class="intro" id="q1">
+<!-- 1장 -->
+<section class="sheet" data-ch="0" data-name="이력서">
+<div class="body">
+<div class="cv3">
+<div class="me">
 <img src="../assets/img/photo.png" alt="김준현 사진">
-<div>
+<h1>김준현</h1>
+<p class="role">게임 기획 (콘텐츠, 시스템) 신입</p>
 <p class="tagline">오래 남는 순간은 우연이 아니라 설계입니다.</p>
 <p>오래 기억될 한순간, 그 순간까지의 감정과 규칙, 수치를 설계하는 콘텐츠, 시스템 기획자 김준현입니다.</p>
+<div class="links"><a href="mailto:junhyeon.kim.work@gmail.com">junhyeon.kim.work@gmail.com</a><br><a href="../files/portfolio.pdf?v=1201" target="_blank" rel="noopener">포트폴리오 PDF</a></div>
 </div>
-</div>
-<div class="cols">
-<section>
-<h4 id="q2">학력</h4>
+<div class="col">
+<h4>학력</h4>
 <dl><dt>2018.03 ~ 2023.03</dt><dd><b>가톨릭관동대학교 방송연예학과</b> 연출전공 학사</dd>
 <dt>2015.03 ~ 2018.02</dt><dd><b>강릉고등학교</b> 졸업</dd></dl>
 <h4>교육</h4>
@@ -173,60 +171,71 @@ nav.top a.on{color:#FF8A7A}
 <dl><dt>2023.02 ~ 2024.11</dt><dd>병역 필 (사회복무요원)</dd>
 <dt>2018.08</dt><dd>자동차운전면허 1종 보통</dd>
 <dt>외국어</dt><dd>일본어 일상회화</dd></dl>
-</section>
-<section>
-<h4 id="q3">연출, 공연 기획</h4>
+</div>
+<div class="col">
+<h4>연출, 공연 기획</h4>
 <dl><dt>2021</dt><dd><b>「벚꽃동산」 연출</b><span>출연과 스태프 약 30명, 2개월, 40석 7회 공연 전석 만석</span></dd>
 <dt>2021</dt><dd><b>극단 임영씨어터 「하멜린」</b> 대표, 기획, 운영, 정산<span>보조금 300만 원 집행과 정산, 4회 공연</span></dd>
 <dt>2019 ~</dt><dd><b>학교 공연 연출 3작품</b><span>「임차인」(첫 연출), 「날 보러 와요」, 「밑바닥에서」</span></dd></dl>
-<h4 id="q4">프로젝트</h4>
+<h4>프로젝트</h4>
 <dl><dt>2026.11</dt><dd><b>메모리 엔더</b> 웹 게임, 개인<span>기획, AI 협업 구현, 웹 배포 (6일)</span></dd>
 <dt>2026.09 ~ 12</dt><dd><b>Aftermath</b> Unity, 5인 팀<span>컨셉 원안, 콘텐츠 기획</span></dd>
 <dt>2026.09</dt><dd><b>잔향 (Echo)</b> Unity 6, 개인<span>기획, 레벨 디자인 (방 30개)</span></dd>
 <dt>2026.04</dt><dd><b>WHO AM I?</b> Ren'Py, 5인 팀<span>시스템, 레벨 디자인</span></dd></dl>
 <h4>강점</h4>
-<dl><dt></dt><dd>감정 곡선 기반 레벨 설계, 직접 플레이로 검증하는 튜닝, 연출 전공의 장면 구성 감각, AI와 함께 끝까지 구현</dd></dl>
+<dl><dt>기획</dt><dd>감정 곡선 기반 레벨 설계, 직접 플레이로 검증하는 튜닝, 연출 전공의 장면 구성 감각, AI와 함께 끝까지 구현</dd></dl>
 <h4>툴</h4>
 <dl><dt>개발</dt><dd>Unity 6, VS Code, Visual Studio</dd>
 <dt>생성형 AI</dt><dd>Claude, Claude Code</dd>
 <dt>협업</dt><dd>Jira, Confluence, Git, Notion</dd>
 <dt>사무</dt><dd>Google Workspace, MS Office</dd></dl>
-</section>
 </div>
-<div class="next"><span></span><a href="#act2">제2장 내 정보</a></div>
-</article>
+</div>
+</div>
+</section>
 
-<article class="page info" id="act2">
-<div class="poster">
-<div class="pnum">2</div>
-<div class="ptitle">내 정보</div>
-<p class="pline">연출에서 기획으로</p>
+<!-- 2장 -->
+<section class="sheet poster" data-ch="1" data-name="표지">
+<div class="body">
+<div><div class="chap">제2장</div><div class="ptitle">내 정보</div><p class="pline">연출에서 기획으로</p></div>
+<div>
+<p class="say"><b>김준현</b>방송연예학과에서 연극 연출을 하며, 한 장면의 감정을 위해 조명과 음향의 타이밍, 배우의 동선을 계속 연구했습니다. 그 경험을 플레이어가 직접 움직이는 게임에서 쓰고 싶어 게임 기획을 시작했습니다.</p>
 <dl class="credits"><dt>연출</dt><dd>「임차인」, 「날 보러 와요」, 「밑바닥에서」, 「벚꽃동산」</dd><dt>기획</dt><dd>극단 임영씨어터 「하멜린」, 게임 기획 교육과정</dd><dt>기간</dt><dd>2018 ~ 2026</dd></dl>
 </div>
-<div class="one" id="q5"><span class="who">김준현</span><p>방송연예학과에서 연극 연출을 하며, 한 장면의 감정을 위해 조명과 음향의 타이밍, 배우의 동선을 계속 연구했습니다. 그 경험을 플레이어가 직접 움직이는 게임에서 쓰고 싶어 게임 기획을 시작했습니다.</p></div>
-<section class="blk">
-<h4 id="q6">지나온 길</h4>
-<ol class="hist">
-<li><span class="y">2018</span><div><p><i>학업</i>가톨릭관동대학교 방송연예학과 입학 (연출전공)</p><p><i>배우</i>「택시드리벌」</p></div></li>
-<li><span class="y">2019</span><div><p><i>배우</i>「그을린 사랑」, 「필로우맨」</p><p class="d"><i>연출</i>「임차인」 첫 연출</p></div></li>
-<li><span class="y">2020</span><div><p class="d"><i>연출</i>「날 보러 와요」, 「밑바닥에서」</p></div></li>
-<li><span class="y">2021</span><div><p><i>배우</i>「RE:」</p><p class="d"><i>연출</i>「벚꽃동산」 출연과 스태프 약 30명, 2개월, 40석 7회 공연 전석 만석</p><p class="d"><i>기획</i>극단 임영씨어터 「하멜린」 대표, 기획, 운영, 정산. 보조금 300만 원, 4회 공연</p></div></li>
-<li><span class="y">2023</span><div><p><i>학업</i>졸업 (2023.03)</p><p><i>병역</i>사회복무요원 (2023.02 ~ 2024.11)</p></div></li>
-<li><span class="y">2025</span><div><p><i>경력</i>오진양행 서비스사업부, 커피머신 방문 수리와 고장 원인 진단 (2025.11 ~ 2026.03)</p></div></li>
-<li class="g"><span class="y">2026</span><div><p><i>교육</i>디벨로켓 게임 기획 교육과정 (2026.04 ~ 12 수료 예정)</p><p><i>프로젝트</i>WHO AM I? (04), 잔향 (09), Aftermath (09 ~ 12), 메모리 엔더 (11)</p></div></li>
-</ol>
+</div>
 </section>
-<section class="blk scene">
-<h4>연출 장면 「임차인」 마지막 하이라이트</h4>
-<dl class="sc">
-<dt>의도</dt><dd>관객이 울기를 바랐습니다. 슬픈 장면에 슬픈 음악과 블루 조명을 까는 것은 식상하고, 관객이 지칠 거라고 판단했습니다.</dd>
-<dt>음향</dt><dd>우울한 곡 대신 리듬이 튀는 BGM을 골랐습니다.</dd>
-<dt>조명</dt><dd>그 장면의 주연 한 명에게만 강한 하이라이트를 주고, 주변은 아무것도 보이지 않게 어둡게 했습니다. 대사와 배우의 감정선에만 집중하도록 계산했습니다.</dd>
-<dt>결과</dt><dd>음악은 애잔하게 받아들여졌고, 객석에서는 배우밖에 보이지 않아 장면에 집중할 수밖에 없었습니다.</dd>
-</dl>
+
+<section class="sheet" data-ch="1" data-name="지나온 길">
+<div class="body">
+<h3 class="sh">지나온 길</h3>
+<p class="sub">연출을 중심으로 해마다 한 일을 정리했습니다.</p>
+<table class="cue">
+<tr><th style="width:84px">구분</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2023</th><th>2025</th><th>2026</th></tr>
+<tr class="dir"><td class="k">연출</td><td></td><td><span class="em">「임차인」</span> 첫 연출</td><td><span class="em">「날 보러 와요」</span><br><span class="em">「밑바닥에서」</span></td><td><span class="em">「벚꽃동산」</span> 출연과 스태프 약 30명, 2개월, 40석 7회 전석 만석</td><td></td><td></td><td></td></tr>
+<tr><td class="k">기획</td><td></td><td></td><td></td><td>극단 임영씨어터 「하멜린」 대표, 기획, 운영, 정산. 보조금 300만 원, 4회 공연</td><td></td><td></td><td>WHO AM I? (04), 잔향 (09), Aftermath (09 ~ 12), 메모리 엔더 (11)</td></tr>
+<tr><td class="k">배우</td><td>「택시드리벌」</td><td>「그을린 사랑」<br>「필로우맨」</td><td></td><td>「RE:」</td><td></td><td></td><td></td></tr>
+<tr><td class="k">학업, 교육</td><td>가톨릭관동대학교 방송연예학과 입학 (연출전공)</td><td></td><td></td><td></td><td>졸업 (2023.03)</td><td></td><td>디벨로켓 게임 기획 교육과정 (04 ~ 12 수료 예정)</td></tr>
+<tr><td class="k">병역, 경력</td><td></td><td></td><td></td><td></td><td>사회복무요원 (2023.02 ~ 2024.11)</td><td>오진양행 서비스사업부, 커피머신 방문 수리와 고장 원인 진단 (2025.11 ~ 2026.03)</td><td></td></tr>
+</table>
+</div>
 </section>
-<section class="blk">
-<h4 id="q7">일하는 방식</h4>
+
+<section class="sheet" data-ch="1" data-name="연출 장면">
+<div class="body">
+<h3 class="sh">연출 장면</h3>
+<p class="sub">공연 때 쓰던 큐시트 형식으로, 장면 하나를 어떻게 설계했는지 정리했습니다.</p>
+<table class="cue scene">
+<tr><th style="width:150px">작품, 장면</th><th>의도</th><th>음향</th><th>조명</th><th>결과</th></tr>
+<tr><td class="k" style="width:150px">「임차인」<br>마지막 하이라이트</td><td>관객이 울기를 바랐습니다. 슬픈 장면에 슬픈 음악과 블루 조명을 까는 것은 식상하고, 관객이 지칠 거라고 판단했습니다.</td><td>우울한 곡 대신 리듬이 튀는 BGM을 골랐습니다.</td><td>그 장면의 주연 한 명에게만 강한 하이라이트를 주고, 주변은 아무것도 보이지 않게 어둡게 했습니다. 대사와 배우의 감정선에만 집중하도록 계산했습니다.</td><td>음악은 애잔하게 받아들여졌고, 객석에서는 배우밖에 보이지 않아 장면에 집중할 수밖에 없었습니다.</td></tr>
+</table>
+</div>
+</section>
+
+<section class="sheet" data-ch="1" data-name="일하는 방식">
+<div class="body">
+<div class="two">
+<section>
+<h4>일하는 방식</h4>
 <ol class="steps">
 <li><b>규칙부터</b><span>작업 방향을 정하는 세션을 먼저 열어 규칙 문서를 만들고, Claude 프로젝트에 넣어 둔다</span></li>
 <li><b>동기화</b><span>팀 작업은 깃허브, Jira, Confluence에서 읽어 와 진행 상황부터 맞춘다. 팀원 작업물을 건드리지 않도록 절차를 스킬로 고정</span></li>
@@ -234,81 +243,147 @@ nav.top a.on{color:#FF8A7A}
 <li><b>검증</b><span>간단히 구현해 직접 플레이하며 조정한다. 재미와 감정은 내가 판단한다</span></li>
 </ol>
 </section>
-<section class="blk">
-<h4 id="q8">AI 활용 범위</h4>
+<section>
+<h4>AI 활용 범위</h4>
 <table class="ai"><tr><th>결과물</th><th>본인</th><th>AI (Claude)</th></tr>
 <tr><td>메모리 엔더</td><td>기획, 설계, 튜닝 결정, 플레이 테스트</td><td>코드, 사운드 합성, 문구, 문서 초안</td></tr>
 <tr><td>잔향</td><td>기획, 레벨 디자인, 수치 밸런싱</td><td>시스템, 기믹 코드</td></tr>
 <tr><td>Aftermath</td><td>콘텐츠 기획, 방향 결정, 검토, 수정</td><td>문서 초안, 검산, 충돌 확인</td></tr>
 <tr><td>이 사이트</td><td>구성, 내용 결정</td><td>페이지 코드, 내용 정리</td></tr></table>
 </section>
-<div class="next"><span></span><a href="#act3">제3장 지금까지 한 프로젝트</a></div>
-</article>
+</div>
+</div>
+</section>
 
-<article class="page" id="act3">
-<div class="poster">
-<div class="pnum">3</div>
-<div class="ptitle">지금까지 한 프로젝트</div>
-<p class="pline">기획 프로젝트 4, 분석 및 제안 1</p>
+<!-- 3장 -->
+<section class="sheet poster" data-ch="2" data-name="표지">
+<div class="body">
+<div><div class="chap">제3장</div><div class="ptitle">지금까지 한<br>프로젝트</div><p class="pline">기획 프로젝트 4, 분석 및 제안 1</p></div>
+<div>
+<p class="say"><b>김준현</b>어떤 순간에 어떤 감정을 느끼게 할지 계산하고 배치하는 것이 기획의 역량이라고 생각합니다.</p>
 <dl class="credits"><dt>기획</dt><dd>메모리 엔더, Aftermath, 잔향, WHO AM I?</dd><dt>분석</dt><dd>트릭컬 리바이브</dd><dt>기간</dt><dd>2026.04 ~ 2026.12</dd></dl>
 </div>
-<div class="one"><span class="who">김준현</span><p>어떤 순간에 어떤 감정을 느끼게 할지 계산하고 배치하는 것이 기획의 역량이라고 생각합니다.</p></div>
-<h4 class="part">기획 프로젝트</h4>
-<section class="doc" id="q10">
-<div class="hd"><div><small>기획서 1 / 4</small><h3>메모리 엔더</h3></div><span class="k">개인 프로젝트, 웹 게임, 2026.11</span></div>
-<img src="../assets/img/me-climax.jpg" alt="메모리 엔더 클라이맥스 장면">
-<div class="bd">
+</div>
+</section>
+
+<section class="sheet proj" data-ch="2" data-name="메모리 엔더">
+<div class="body">
+<div class="pic"><img src="../assets/img/me-climax.jpg" alt="메모리 엔더 클라이맥스 장면"></div>
+<div class="txt">
+<small>기획서 1 / 4</small><h3>메모리 엔더</h3><p class="k">개인 프로젝트, 웹 게임, 2026.11</p>
 <aside class="note"><b>연출 노트</b>중심 감정은 연민과 갈등이다. 지워야 한다는 걸 알지만 지우고 싶지 않은 마음을, 플레이어가 마지막에 자기 손으로 결정하게 만든다.</aside>
-<div><dl><dt>역할</dt><dd>1인, 기획 전반 + AI 협업 구현</dd><dt>기간</dt><dd>6일 동안 기획, 구현, 웹 배포</dd><dt>근거</dt><dd>플레이 튜닝 35항목, 추리, 추격, 장례 3구간</dd></dl><div class="docs"><b>기획서</b><ul><li><a href="../files/memory-ender-gdd.pdf" target="_blank" rel="noopener">게임 기획서 PDF</a></li><li class="pg"><a href="../projects/memory-ender.html">프로젝트 상세 페이지</a></li></ul></div><a class="go" href="https://sei-ban.github.io/memory-ender/?v=1124" target="_blank" rel="noopener">바로 플레이 (약 5분)</a></div></div>
-</section><section class="doc" id="q11">
-<div class="hd"><div><small>기획서 2 / 4</small><h3>Aftermath</h3></div><span class="k">5인 팀, Unity, 2026.09 ~ 12</span></div>
-<img src="../assets/img/af-battle-full.jpg" alt="Aftermath 밤 전투 화면">
-<div class="bd">
+<dl><dt>역할</dt><dd>1인, 기획 전반 + AI 협업 구현</dd><dt>기간</dt><dd>6일 동안 기획, 구현, 웹 배포</dd><dt>근거</dt><dd>플레이 튜닝 35항목, 추리, 추격, 장례 3구간</dd></dl>
+<div class="acts"><a class="btn" href="../projects/memory-ender.html">기획서 보기</a><a class="btn line" href="https://sei-ban.github.io/memory-ender/?v=1124" target="_blank" rel="noopener">바로 플레이 (약 5분)</a></div>
+</div>
+</div>
+</section>
+
+<section class="sheet proj" data-ch="2" data-name="Aftermath">
+<div class="body">
+<div class="pic"><img src="../assets/img/af-battle-full.jpg" alt="Aftermath 밤 전투 화면"></div>
+<div class="txt">
+<small>기획서 2 / 4</small><h3>Aftermath</h3><p class="k">5인 팀, Unity, 2026.09 ~ 12</p>
 <aside class="note"><b>연출 노트</b>기능은 장마다 하나씩 켭니다. 2장 영지, 3장 낮과 밤, 4장 필드, 5장 외교, 6장 부대 순서입니다.</aside>
-<div><dl><dt>역할</dt><dd>컨셉 원안, 콘텐츠 기획</dd><dt>장르</dt><dd>3인 온라인 협동 타워 디펜스</dd><dt>근거</dt><dd>기획 문서 40여 건, 규칙 변경 요청 73건, Jira 담당 이슈 37건</dd></dl><div class="docs"><b>기획서</b><ul class="many"><li><a href="../files/aftermath/concept-ideation.pdf?v=1127c" target="_blank" rel="noopener">컨셉 아이데이션 문서 (본인 원안) 4쪽</a></li><li><a href="../files/aftermath/concept-onepager.pdf?v=1127b" target="_blank" rel="noopener">컨셉 원페이저 (원안 김준현, 편집 팀원) 5쪽</a></li><li><a href="../files/aftermath/policy-card-plan.pdf" target="_blank" rel="noopener">귀족 정책 카드 기획 초안 10쪽</a></li><li><a href="../files/aftermath/policy-card-ui-request.pdf" target="_blank" rel="noopener">귀족 정책 카드 UI 요청서 6쪽</a></li><li><a href="../files/aftermath/policy-card-impl-request.pdf" target="_blank" rel="noopener">귀족 정책 카드 구현 요청서 12쪽</a></li><li><a href="../files/aftermath/campaign-overview.pdf" target="_blank" rel="noopener">프롤로그 캠페인 전체 기획서 7쪽</a></li><li><a href="../files/aftermath/campaign-ch1.pdf" target="_blank" rel="noopener">프롤로그 캠페인 1장 세부기획서 24쪽</a></li><li><a href="../files/aftermath/campaign-ch2.pdf" target="_blank" rel="noopener">프롤로그 캠페인 2장 세부기획서 24쪽</a></li><li><a href="../files/aftermath/campaign-ch3.pdf" target="_blank" rel="noopener">프롤로그 캠페인 3장 세부기획서 15쪽</a></li><li><a href="../files/aftermath/campaign-ch4.pdf" target="_blank" rel="noopener">프롤로그 캠페인 4장 세부기획서 19쪽</a></li><li><a href="../files/aftermath/campaign-ch5.pdf" target="_blank" rel="noopener">프롤로그 캠페인 5장 세부기획서 18쪽</a></li><li><a href="../files/aftermath/campaign-ch6.pdf" target="_blank" rel="noopener">프롤로그 캠페인 6장 세부기획서 17쪽</a></li><li><a href="../files/aftermath/king-content-detail.pdf" target="_blank" rel="noopener">국왕 콘텐츠 세부기획서 17쪽</a></li><li><a href="../files/aftermath/king-automation-plan.pdf" target="_blank" rel="noopener">국왕 자동화 기획서 4쪽</a></li><li><a href="../files/aftermath/knight-plan.pdf" target="_blank" rel="noopener">기사 추가 콘텐츠 기획서 7쪽</a></li><li><a href="../files/aftermath/knight-detail.pdf" target="_blank" rel="noopener">기사 콘텐츠 세부기획서 11쪽</a></li><li><a href="../files/aftermath/noble-plan.pdf" target="_blank" rel="noopener">귀족 추가 콘텐츠 기획서 13쪽</a></li><li><a href="../files/aftermath/noble-detail.pdf" target="_blank" rel="noopener">귀족 콘텐츠 세부기획서 19쪽</a></li><li><a href="../files/aftermath/unit-detail.pdf" target="_blank" rel="noopener">아군 NPC와 몬스터 유닛 세부기획서 18쪽</a></li><li><a href="../files/aftermath/equipment-plan.pdf" target="_blank" rel="noopener">장비 시스템 기획서 7쪽</a></li><li><a href="../files/aftermath/equipment-datatable.pdf" target="_blank" rel="noopener">장비 데이터테이블 v1 6쪽</a></li><li><a href="../files/aftermath/equipment-impl-request.pdf" target="_blank" rel="noopener">장비 구현 요청서 7쪽</a></li><li><a href="../files/aftermath/equipment-art-request.pdf" target="_blank" rel="noopener">장비 아트 요청서 9쪽</a></li><li><a href="../files/aftermath/skilltree-revision.pdf" target="_blank" rel="noopener">스킬트리 보완 기획서 12쪽</a></li><li><a href="../files/aftermath/skilltree-revision-impl.pdf" target="_blank" rel="noopener">스킬트리 보완 구현 요청서 11쪽</a></li><li><a href="../files/aftermath/tutorial-plan.pdf" target="_blank" rel="noopener">튜토리얼 기획서 18쪽</a></li><li><a href="../files/aftermath/tutorial-wireframe.pdf" target="_blank" rel="noopener">튜토리얼 와이어프레임 20쪽</a></li><li><a href="../files/aftermath/conscription-proposal.pdf" target="_blank" rel="noopener">징집 권한 이전 제안서 6쪽</a></li><li><a href="../files/aftermath/embassy-removal-proposal.pdf" target="_blank" rel="noopener">대사관 건물 삭제 제안 6쪽</a></li><li class="pg"><a href="../projects/aftermath.html">프로젝트 상세 페이지</a></li></ul></div></div></div>
-</section><section class="doc" id="q12">
-<div class="hd"><div><small>기획서 3 / 4</small><h3>잔향 (Echo)</h3></div><span class="k">개인 프로젝트, Unity 6, 2026.09</span></div>
-<img src="../assets/img/echo-tower.jpg" alt="잔향 잔향 2단 탑 화면">
-<div class="bd">
+<dl><dt>역할</dt><dd>컨셉 원안, 콘텐츠 기획</dd><dt>장르</dt><dd>3인 온라인 협동 타워 디펜스</dd><dt>근거</dt><dd>기획 문서 40여 건, 규칙 변경 요청 73건, Jira 담당 이슈 37건</dd></dl>
+<div class="acts"><a class="btn" href="../projects/aftermath.html">기획서 보기</a></div>
+</div>
+</div>
+</section>
+
+<section class="sheet proj" data-ch="2" data-name="잔향">
+<div class="body">
+<div class="pic"><img src="../assets/img/echo-tower.jpg" alt="잔향 2단 탑 화면"></div>
+<div class="txt">
+<small>기획서 3 / 4</small><h3>잔향 (Echo)</h3><p class="k">개인 프로젝트, Unity 6, 2026.09</p>
 <aside class="note"><b>연출 노트</b>목표 감정은 "내 계획이 맞아떨어지는 순간의 쾌감".</aside>
-<div><dl><dt>역할</dt><dd>기획, 레벨 디자인 + AI 협업 구현</dd><dt>장르</dt><dd>시간 루프 퍼즐 플랫포머</dd><dt>근거</dt><dd>방 30개, 기믹 10종 이상, 1주</dd></dl><div class="docs"><b>기획서</b><ul><li><a href="../files/echo-concept.pdf" target="_blank" rel="noopener">컨셉 기획서 PDF</a></li><li><a href="../files/echo-wbs.pdf" target="_blank" rel="noopener">WBS PDF</a></li><li class="pg"><a href="../projects/echo.html">프로젝트 상세 페이지</a></li></ul></div></div></div>
-</section><section class="doc" id="q13">
-<div class="hd"><div><small>기획서 4 / 4</small><h3>WHO AM I?</h3></div><span class="k">5인 팀, Ren'Py, 2026.04</span></div>
-<img src="../assets/img/who-lobby.jpg" alt="WHO AM I? 로비 화면">
-<div class="bd">
+<dl><dt>역할</dt><dd>기획, 레벨 디자인 + AI 협업 구현</dd><dt>장르</dt><dd>시간 루프 퍼즐 플랫포머</dd><dt>근거</dt><dd>방 30개, 기믹 10종 이상, 1주</dd></dl>
+<div class="acts"><a class="btn" href="../projects/echo.html">기획서 보기</a></div>
+</div>
+</div>
+</section>
+
+<section class="sheet proj" data-ch="2" data-name="WHO AM I?">
+<div class="body">
+<div class="pic"><img src="../assets/img/who-lobby.jpg" alt="WHO AM I? 로비 화면"></div>
+<div class="txt">
+<small>기획서 4 / 4</small><h3>WHO AM I?</h3><p class="k">5인 팀, Ren'Py, 2026.04</p>
 <aside class="note"><b>연출 노트</b>방을 지날수록 호감, 의심, 혼란이 쌓이고, 마지막 방의 정체 공개가 선택으로 이어진다.</aside>
-<div><dl><dt>역할</dt><dd>시스템, 레벨 디자인</dd><dt>장르</dt><dd>추리 미스터리 비주얼 노벨</dd><dt>근거</dt><dd>여섯 방의 감정 단계와 배치 순서, 엔딩 3종 기획</dd></dl><div class="docs"><b>기획서</b><ul><li><a href="../files/whoami-level-design.pdf" target="_blank" rel="noopener">시스템 & 레벨 디자인 기획서 PDF</a></li><li class="pg"><a href="../projects/whoami.html">프로젝트 상세 페이지</a></li></ul></div></div></div>
+<dl><dt>역할</dt><dd>시스템, 레벨 디자인</dd><dt>장르</dt><dd>추리 미스터리 비주얼 노벨</dd><dt>근거</dt><dd>여섯 방의 감정 단계와 배치 순서, 엔딩 3종 기획</dd></dl>
+<div class="acts"><a class="btn" href="../projects/whoami.html">기획서 보기</a></div>
+</div>
+</div>
 </section>
-<h4 class="part">분석 및 제안</h4>
-<section class="doc" id="q14">
-<div class="hd"><div><small>분석 및 제안</small><h3>트릭컬 리바이브 분석과 개선 제안</h3></div><span class="k">트릭컬 리바이브 (에피드게임즈)</span></div>
-<img src="../assets/img/tc-main.png" alt="트릭컬 리바이브 메인 화면">
-<div class="bd">
+
+<section class="sheet proj" data-ch="2" data-name="트릭컬 리바이브">
+<div class="body">
+<div class="pic"><img src="../assets/img/tc-main.png" alt="트릭컬 리바이브 메인 화면"></div>
+<div class="txt">
+<small>분석 및 제안</small><h3>트릭컬 리바이브 분석과 개선 제안</h3><p class="k">트릭컬 리바이브 (에피드게임즈)</p>
 <aside class="note"><b>연출 노트</b>복귀 콘텐츠가 만든 동기는 왜 메인 화면에서 끊기는가.</aside>
-<div><dl><dt>범위</dt><dd>복귀 후 첫 이틀. 복귀 스토리부터 복귀 보상, 알림, 일일 퀘스트까지</dd><dt>근거</dt><dd>플레이 녹화 19분 12초, 하루 루틴 실측</dd></dl>
-<div class="docs"><b>기획서</b><ul><li><a href="../files/trickcal/trickcal-revive-analysis-v0.1.pdf" target="_blank" rel="noopener">트릭컬 리바이브 분석과 개선 제안 (PDF 8쪽)</a></li><li><a href="../files/trickcal/trickcal-fatima-proposal.pdf" target="_blank" rel="noopener">트릭컬 파티마 적용 제안 (PDF 4쪽)</a><span class="demo">제안한 화면 흐름을 문서로만 설명하지 않고, 직접 만든 데모로 보여 줍니다.<br><a href="../files/trickcal/demo/index.html" target="_blank" rel="noopener">데모 해 보기 (화이트보드)</a></span></li></ul></div>
-</div></div>
+<dl><dt>범위</dt><dd>복귀 후 첫 이틀. 복귀 스토리부터 복귀 보상, 알림, 일일 퀘스트까지</dd><dt>근거</dt><dd>플레이 녹화 19분 12초, 하루 루틴 실측</dd></dl>
+<p class="demo">파티마 적용 제안은 화면 흐름을 문서로만 설명하지 않고, 직접 만든 데모로 보여 줍니다.<br><a href="../files/trickcal/demo/index.html" target="_blank" rel="noopener">데모 해 보기 (화이트보드)</a></p>
+<div class="acts"><a class="btn" href="../analysis.html">분석서 보기</a></div>
+</div>
+</div>
 </section>
-<div class="next"><span></span><a href="#act1">처음으로</a></div>
-</article>
 
+<section class="sheet" data-ch="2" data-name="끝">
+<div class="body"><div class="end"><div class="fin">끝</div><p>봐 주셔서 감사합니다.</p><a class="btn line" href="#1" data-go="0">처음으로</a></div></div>
+</section>
 
-
-
-
-
-
-
+</div>
 </main>
-<script>
-const acts=['act1','act2','act3'].map(id=>document.getElementById(id));
-const tabLinks=[...document.querySelectorAll('.tabs a')], navLinks=[...document.querySelectorAll('nav.top ul a')];
-function mark(){
-  let cur=0; acts.forEach((a,i)=>{if(a.getBoundingClientRect().top<innerHeight*0.5)cur=i;});
-    tabLinks.forEach((a,k)=>a.classList.toggle('on',k===cur)); navLinks.forEach((a,k)=>a.classList.toggle('on',k===cur));
-}
-addEventListener('scroll',mark,{passive:true}); mark();
 
+<script>
+const chNames=['제1장 이력서','제2장 내 정보','제3장 지금까지 한 프로젝트'];
+const sheets=[...document.querySelectorAll('.sheet')];
+const N=sheets.length;
+sheets.forEach((s,i)=>{
+  const ch=+s.dataset.ch;
+  const head=document.createElement('div'); head.className='head';
+  head.innerHTML=`<div><b>작품</b><span>김준현 포트폴리오</span></div><div><b>장</b><span>${chNames[ch]}</span></div><div><b>장면</b><span>${s.dataset.name}</span></div><div><b>쪽</b><span>${i+1} / ${N}</span></div>`;
+  s.prepend(head);
+  const foot=document.createElement('div'); foot.className='foot';
+  const nx=sheets[i+1];
+  foot.innerHTML=`<span>${i>0?'<button data-rel="-1">앞 쪽</button>':''}</span><span>${nx?`다음 쪽 ${nx.dataset.name} <button data-rel="1">넘기기</button>`:''}</span>`;
+  s.append(foot);
+  const sh=document.createElement('div'); sh.className='shade'; s.append(sh);
+});
+let cur=Math.min(N-1,Math.max(0,(parseInt(location.hash.slice(1))||1)-1)), busy=false;
+function paint(){
+  sheets.forEach((s,i)=>s.className=s.className.replace(/\b(cur|under|lift|drop|back)\b/g,'').trim()+(i===cur?' cur':''));
+  const ch=+sheets[cur].dataset.ch;
+  document.querySelectorAll('.tabs a').forEach((a,k)=>a.classList.toggle('on',k===ch));
+  document.querySelectorAll('nav.top ul a').forEach((a,k)=>a.classList.toggle('on',k===ch));
+  history.replaceState(null,'','#'+(cur+1));
+}
+function go(t){
+  if(busy||t===cur||t<0||t>=N)return;
+  busy=true; const a=sheets[cur], b=sheets[t];
+  if(t>cur){ b.classList.add('under'); a.classList.remove('cur'); a.classList.add('lift'); }
+  else { a.classList.add('under','back'); b.classList.add('drop'); }
+  setTimeout(()=>{cur=t; paint(); busy=false;},760);
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'); if(g){e.preventDefault();go(+g.dataset.go);return;}
+  const r=e.target.closest('[data-rel]'); if(r){go(cur+ +r.dataset.rel);}
+});
+document.addEventListener('keydown',e=>{
+  if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1);}
+  if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1);}
+});
+let acc=0,accT;
+addEventListener('wheel',e=>{
+  const sc=e.target.closest('.body,.txt');
+  if(sc&&sc.scrollHeight>sc.clientHeight+2){
+    const atTop=sc.scrollTop<=0, atEnd=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-2;
+    if((e.deltaY>0&&!atEnd)||(e.deltaY<0&&!atTop))return;
+  }
+  e.preventDefault(); if(busy)return;
+  acc+=e.deltaY; clearTimeout(accT); accT=setTimeout(()=>acc=0,200);
+  if(acc>60){acc=0;go(cur+1);} else if(acc<-60){acc=0;go(cur-1);}
+},{passive:false});
+paint();
 </script>
 </body>
 </html>
