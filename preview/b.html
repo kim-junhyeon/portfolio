@@ -8,35 +8,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--desk:#2B2A2E;--paper:#FDFDFB;--ink:#1D1C20;--dir:#7A7684;--tab:#C8372D;--line:#E4E2E7;--note:#FFF3A8;--stage:#141216}
+:root{--desk:#2B2A2E;--paper:#FDFDFB;--ink:#1D1C20;--dir:#7A7684;--tab:#C8372D;--tab2:#FF8A7A;--tabsoft:#FBEDEB;--tabline:rgba(200,55,45,.75);--line:#E4E2E7;--note:#FFF3A8;--stage:#141216}
 *{box-sizing:border-box}
 html{height:var(--H,100vh)}
 body{height:100%}
 body{margin:0;background:var(--desk);font-family:Pretendard,sans-serif;color:var(--ink);word-break:keep-all;line-height:1.6;overflow:hidden}
 a{color:inherit}
-a:focus-visible,button:focus-visible{outline:3px solid #FF8A7A;outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--tab2);outline-offset:3px}
 
 nav.top{position:relative;z-index:20;height:60px;background:var(--desk);border-bottom:1px solid #3d3c42}
 nav.top .w{max-width:1320px;margin:0 auto;padding:0 32px;height:60px;display:flex;align-items:center;justify-content:space-between}
 nav.top .brand{color:#fff;font-weight:700;text-decoration:none;font-size:17px}
 nav.top ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
 nav.top a{color:#fff;font-weight:700;text-decoration:none;font-size:16px}
-nav.top a.on{color:#FF8A7A}
+nav.top a.on{color:var(--tab2)}
 
 /* 가로 대본 묶음. 장 하나가 한 장, 장 안에서는 스크롤 */
 .stage{height:calc(100% - 60px);display:flex;align-items:center;justify-content:center}
 .bundle{position:relative;perspective:9000px;perspective-origin:50% 0;width:min(1240px,calc(var(--W,100vw) - 290px));height:calc(var(--H,100vh) - 120px)}
 .bundle::before,.bundle::after{content:"";position:absolute;left:6px;right:6px;bottom:-6px;height:100%;background:#E9E7E2;z-index:0;box-shadow:0 20px 40px rgba(0,0,0,.4)}
 .bundle::after{left:12px;right:12px;bottom:-11px;background:#D9D6CF;z-index:-1}
-.bind{position:absolute;left:-4px;right:-4px;top:-10px;height:16px;background:#141216;z-index:60;border-radius:3px}
+.bind{position:absolute;left:-4px;right:-4px;top:-10px;height:16px;background:var(--bindc,#141216);z-index:60;border-radius:3px}
 .bind::before,.bind::after{content:"";position:absolute;top:4px;width:44px;height:8px;border-radius:4px;background:linear-gradient(#cfcfd4,#8d8c93)}
 .bind::before{left:22%}.bind::after{right:22%}
 
 .sheet{position:absolute;inset:0;background:var(--paper);display:flex;flex-direction:column;transform-origin:50% 0;backface-visibility:hidden;visibility:hidden;z-index:1}
 .sheet.cur{visibility:visible;z-index:5}
 .sheet.under{visibility:visible;z-index:4}
-.sheet.lift{visibility:visible;z-index:6;animation:lift 1.3s cubic-bezier(.4,0,.2,1) forwards}
-.sheet.drop{visibility:visible;z-index:6;animation:drop 1.3s cubic-bezier(.4,0,.2,1) forwards}
+.sheet.lift{visibility:visible;z-index:6;animation:lift .8s cubic-bezier(.4,0,.2,1) forwards}
+.sheet.drop{visibility:visible;z-index:6;animation:drop .8s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes lift{0%{transform:rotateX(0);opacity:1}55%{opacity:1}100%{transform:rotateX(90deg);opacity:0}}
 @keyframes drop{0%{transform:rotateX(90deg);opacity:0}45%{opacity:1}100%{transform:rotateX(0);opacity:1}}
 
@@ -87,7 +87,7 @@ nav.top a.on{color:#FF8A7A}
 .pull.down{bottom:24px}.pull.up{top:70px}
 .pull.on{opacity:1}
 .pull i{display:block;width:180px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
-.pull i b{display:block;height:100%;width:0;background:#FF8A7A;transition:width .12s linear}
+.pull i b{display:block;height:100%;width:0;background:var(--tab2);transition:width .12s linear}
 /* 1장 */
 .cv3{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .idp{width:120px;border-radius:3px;display:block}
@@ -108,7 +108,7 @@ table.play td.tbd{color:#B5B1BC}
 
 /* 장 표지: 핀 조명 하나가 제목을 비춘다 */
 .poster{position:relative;background:var(--stage);color:#fff;height:360px;padding:40px 250px 40px 64px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px;align-items:center;overflow:hidden}
-.poster .pnum{position:absolute!important;right:44px;top:50%;transform:translateY(-50%);font-weight:900;font-size:300px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(200,55,45,.75);letter-spacing:-.04em;pointer-events:none}
+.poster .pnum{position:absolute!important;right:44px;top:50%;transform:translateY(-50%);font-weight:900;font-size:300px;line-height:1;color:transparent;-webkit-text-stroke:2px var(--tabline);letter-spacing:-.04em;pointer-events:none}
 /* 위에서 떨어지는 핀 조명: 빛줄기와 바닥의 빛 웅덩이. 페이더를 올리듯 한 번에 서서히 켠다 */
 .poster .beam{position:absolute;left:40px;top:0;width:560px;height:100%;pointer-events:none;opacity:0;
  background:linear-gradient(180deg,rgba(255,240,205,.34),rgba(255,240,205,.10) 75%,rgba(255,240,205,0));
@@ -116,12 +116,12 @@ table.play td.tbd{color:#B5B1BC}
 .poster .pool{position:absolute;left:30px;bottom:6px;width:600px;height:150px;pointer-events:none;opacity:0;
  background:radial-gradient(closest-side,rgba(255,240,205,.30),rgba(255,240,205,0))}
 .poster .lamp{position:absolute;left:310px;top:-6px;width:40px;height:16px;border-radius:0 0 20px 20px;background:#3a3840;box-shadow:0 6px 16px rgba(255,240,205,0)}
-.sheet.cur .poster .beam,.sheet.cur .poster .pool{animation:fadeup 2.8s .5s cubic-bezier(.55,0,.45,1) forwards}
-.sheet.cur .poster .lamp{animation:lampup 2.8s .5s cubic-bezier(.55,0,.45,1) forwards}
+.sheet.cur .poster .beam,.sheet.cur .poster .pool{animation:fadeup 1.5s .25s cubic-bezier(.55,0,.45,1) forwards}
+.sheet.cur .poster .lamp{animation:lampup 1.5s .25s cubic-bezier(.55,0,.45,1) forwards}
 @keyframes lampup{from{box-shadow:0 6px 16px rgba(255,240,205,0)}to{box-shadow:0 8px 22px rgba(255,240,205,.55)}}
 @keyframes fadeup{from{opacity:0}to{opacity:1}}
 .poster>div{position:relative}
-.poster .chap{font-family:'Gowun Batang',serif;color:#C8372D;font-size:20px;margin-bottom:8px}
+.poster .chap{font-family:'Gowun Batang',serif;color:var(--tab);font-size:20px;margin-bottom:8px}
 .poster .ptitle{font-weight:900;font-size:64px;line-height:1.04;letter-spacing:-.02em}
 .poster .pline{margin:14px 0 0;font-family:'Gowun Batang',serif;font-size:20px;color:#E6E1DA}
 .poster .say{font-family:'Gowun Batang',serif;font-size:18px;line-height:1.75;color:#F3EFE9;margin:0 0 22px}
@@ -130,10 +130,10 @@ table.play td.tbd{color:#B5B1BC}
 .p1 .who img{width:132px;border-radius:3px;display:block}
 .p1 .say b{font-size:22px!important;color:#fff!important;line-height:1.4;margin-bottom:10px!important}
 .credits a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
-.credits a:hover{color:#FF8A7A;border-color:#FF8A7A}
-.poster .say b{display:block;font-family:Pretendard,sans-serif;font-size:13px;color:#C8372D;margin-bottom:4px}
+.credits a:hover{color:var(--tab2);border-color:var(--tab2)}
+.poster .say b{display:block;font-family:Pretendard,sans-serif;font-size:13px;color:var(--tab);margin-bottom:4px}
 .credits{display:grid;grid-template-columns:52px 1fr;gap:4px 14px;margin:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.3);font-size:13.5px}
-.credits dt{color:#C8372D;font-weight:700}
+.credits dt{color:var(--tab);font-weight:700}
 .credits dd{margin:0;color:#D8D3CC}
 
 /* 2장 */
@@ -149,8 +149,8 @@ table.cue{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixe
 table.cue th{background:var(--ink);color:#fff;font-weight:700;text-align:left;padding:8px 10px;font-size:13px}
 table.cue td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;line-height:1.55}
 table.cue td.k{font-weight:700;background:#F4F2EE}
-table.cue tr.dir td{background:#FBEDEB}
-table.cue tr.dir td.k{background:#C8372D;color:#fff}
+table.cue tr.dir td{background:var(--tabsoft)}
+table.cue tr.dir td.k{background:var(--tab);color:#fff}
 table.cue .em{font-weight:700}
 table.scene td{font-size:14px;line-height:1.65;padding:12px 14px}
 table.scene td p{margin:0 0 6px}
@@ -174,7 +174,7 @@ table.scene td.ask{color:var(--dir)}
 .essay .q span{display:block;font-family:'Gowun Batang',serif;color:var(--tab);font-size:22px;line-height:1.1;margin-bottom:4px}
 .essay .a p{margin:0 0 8px;font-size:14.5px;line-height:1.8;color:#3A3842}
 .essay .a p:last-child{margin:0}
-.essay .a p.c{font-family:'Gowun Batang',serif;font-size:18px;font-weight:700;color:var(--tab);line-height:1.5;margin-bottom:10px}
+.essay .a p.c{font-family:'Gowun Batang',serif;font-size:18px;font-weight:700;color:var(--ink);line-height:1.5;margin-bottom:10px}
 .essay .a b{color:var(--ink)}
 /* 3장: 어두운 무대, 보고 있는 기획서만 조명을 받는다 */
 .dark .scroll{background:var(--stage)}
@@ -319,7 +319,7 @@ table.scene td.ask{color:var(--dir)}
 </div>
 </article>
 </div>
-<div class="turn"><button data-go="0" style="color:#FF8A7A">앞 장 제1장 이력서</button><button data-go="2" style="color:#FF8A7A">다음 장 제3장 자기소개 넘기기</button></div>
+<div class="turn"><button data-go="0" style="color:var(--tab2)">앞 장 제1장 이력서</button><button data-go="2" style="color:var(--tab2)">다음 장 제3장 자기소개 넘기기</button></div>
 </div>
 </section>
 
@@ -468,7 +468,7 @@ function go(t,atEnd){
   const bs=b.querySelector('.scroll'); bs.scrollTop=atEnd?bs.scrollHeight:0;
   if(t>cur){b.classList.add('under'); a.classList.remove('cur'); a.classList.add('lift');}
   else {a.classList.add('under','back'); b.classList.add('drop');}
-  setTimeout(()=>{cur=t; paint(); busy=false;},1320);
+  setTimeout(()=>{cur=t; paint(); busy=false;},820);
 }
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]'); if(g){e.preventDefault();go(+g.dataset.go);return;}
