@@ -83,7 +83,7 @@ nav.top a.on{color:#FF8A7A}
 .back.ready span{opacity:1}
 .turn.ready::after{opacity:1}
 /* 1장 */
-.cv3{display:grid;grid-template-columns:120px 1fr 1fr;gap:40px}
+.cv3{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .idp{width:120px;border-radius:3px;display:block}
 table.play td.tbd{color:#B5B1BC}
 .me img{width:150px;border-radius:4px;display:block}
@@ -101,8 +101,8 @@ table.play td.tbd{color:#B5B1BC}
 .col dd span{display:block;color:var(--dir);font-size:12.5px}
 
 /* 장 표지: 핀 조명 하나가 제목을 비춘다 */
-.poster{position:relative;background:var(--stage);color:#fff;padding:64px 64px 44px;display:grid;grid-template-columns:auto 1fr 1fr;gap:0 48px;align-items:end;overflow:hidden}
-.poster .pnum{position:relative;font-weight:900;font-size:230px;line-height:.78;color:#C8372D;letter-spacing:-.04em}
+.poster{position:relative;background:var(--stage);color:#fff;padding:64px 250px 44px 64px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px;align-items:end;overflow:hidden}
+.poster .pnum{position:absolute!important;right:30px;bottom:-60px;font-weight:900;font-size:330px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(200,55,45,.75);letter-spacing:-.04em;pointer-events:none}
 /* 위에서 떨어지는 핀 조명: 빛줄기와 바닥의 빛 웅덩이. 페이더를 올리듯 한 번에 서서히 켠다 */
 .poster .beam{position:absolute;left:40px;top:0;width:560px;height:100%;pointer-events:none;opacity:0;
  background:linear-gradient(180deg,rgba(255,240,205,.34),rgba(255,240,205,.10) 75%,rgba(255,240,205,0));
@@ -210,12 +210,12 @@ table.scene td.ask{color:var(--dir)}
 <div class="poster p1" data-sec="표지">
 <div class="beam" aria-hidden="true"></div><div class="pool" aria-hidden="true"></div><div class="lamp" aria-hidden="true"></div>
 <div class="pnum">1</div>
-<div><div class="ptitle">김준현</div><p class="pline">게임 기획 (콘텐츠, 시스템) 신입</p></div>
+<div class="who"><img src="../assets/img/photo.png" alt="김준현 사진"><div><div class="ptitle">김준현</div><p class="pline">게임 기획 (콘텐츠, 시스템) 신입</p></div></div>
 <div><p class="say"><b>오래 남는 순간은 우연이 아니라 설계입니다.</b>오래 기억될 한순간, 그 순간까지의 감정과 규칙, 수치를 설계하는 콘텐츠, 시스템 기획자 김준현입니다.</p>
 <dl class="credits"><dt>메일</dt><dd><a href="mailto:junhyeon.kim.work@gmail.com">junhyeon.kim.work@gmail.com</a></dd><dt>PDF</dt><dd><a href="../files/portfolio.pdf?v=1201" target="_blank" rel="noopener">포트폴리오 PDF 바로 보기</a></dd></dl></div>
 </div>
 <div class="pad" data-sec="학력과 경력">
-<div class="cv3"><img class="idp" src="../assets/img/photo.png" alt="김준현 사진">
+<div class="cv3">
 <div class="col">
 <h4>학력</h4>
 <dl><dt>2018.03 ~ 2023.03</dt><dd><b>가톨릭관동대학교 방송연예학과</b> 연출전공 학사</dd>
