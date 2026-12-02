@@ -111,24 +111,19 @@ nav.top a.on{color:#FF8A7A}
 .ai td{padding:11px 10px 11px 0;border-top:1px solid var(--line);vertical-align:top}
 .ai td:first-child{font-weight:700;width:120px}
 .end{margin:40px 0 0 110px;font-family:'Gowun Batang',serif;color:var(--dir);font-size:17px}
-/* 막 전환: 대본 장을 넘기듯 다음 막 종이가 앞 막 위로 올라와 덮는다 */
-.page{position:sticky}
-.page.covered{filter:brightness(.82)}
-.page{transition:filter .4s ease}
-@media (prefers-reduced-motion:reduce){.page{position:relative;transition:none}}
 </style>
 </head>
 <body>
 <nav class="top"><div class="w"><a class="brand" href="#act1">김준현</a>
 <ul><li><a href="#act1">이력서</a></li><li><a href="#act2">내 정보</a></li><li><a href="#act3">지금까지 한 프로젝트</a></li></ul></div></nav>
 
-<div class="tabs"><a href="#act1">1막 이력서</a><a href="#act2">2막 내 정보</a><a href="#act3">3막 프로젝트</a></div>
+<div class="tabs"><a href="#act1">1장 이력서</a><a href="#act2">2장 내 정보</a><a href="#act3">3장 프로젝트</a></div>
 
 <main class="desk">
 
 <article class="page cvp" id="act1">
 <div class="title">
-<div><div class="act">제1막 이력서</div><h1>김준현</h1><p class="role">게임 기획 (콘텐츠, 시스템) 신입</p></div>
+<div><div class="act">제1장 이력서</div><h1>김준현</h1><p class="role">게임 기획 (콘텐츠, 시스템) 신입</p></div>
 <div class="meta"><a href="mailto:junhyeon.kim.work@gmail.com">junhyeon.kim.work@gmail.com</a><br><a href="../files/portfolio.pdf?v=1201" target="_blank" rel="noopener">포트폴리오 PDF</a></div>
 </div>
 <div class="intro">
@@ -171,12 +166,12 @@ nav.top a.on{color:#FF8A7A}
 <dt>사무</dt><dd>Google Workspace, MS Office</dd></dl>
 </section>
 </div>
-<div class="next"><span></span><a href="#act2">제2막 내 정보</a></div>
+<div class="next"><span></span><a href="#act2">제2장 내 정보</a></div>
 </article>
 
 <article class="page info" id="act2">
 <div class="title">
-<div><div class="act">제2막</div><h2>내 정보</h2></div>
+<div><div class="act">제2장</div><h2>내 정보</h2></div>
 </div>
 <section class="blk">
 <h4>연출에서 기획으로</h4>
@@ -211,12 +206,12 @@ nav.top a.on{color:#FF8A7A}
 <tr><td>Aftermath</td><td>콘텐츠 기획, 방향 결정, 검토, 수정</td><td>문서 초안, 검산, 충돌 확인</td></tr>
 <tr><td>이 사이트</td><td>구성, 내용 결정</td><td>페이지 코드, 내용 정리</td></tr></table>
 </section>
-<div class="next"><span></span><a href="#act3">제3막 지금까지 한 프로젝트</a></div>
+<div class="next"><span></span><a href="#act3">제3장 지금까지 한 프로젝트</a></div>
 </article>
 
 <article class="page" id="act3">
 <div class="title">
-<div><div class="act">제3막</div><h2>지금까지 한 프로젝트</h2></div>
+<div><div class="act">제3장</div><h2>지금까지 한 프로젝트</h2></div>
 <div class="meta">기획 프로젝트 4, 게임 분석 1</div>
 </div>
 
@@ -289,13 +284,9 @@ nav.top a.on{color:#FF8A7A}
 <script>
 const acts=['act1','act2','act3'].map(id=>document.getElementById(id));
 const tabLinks=[...document.querySelectorAll('.tabs a')], navLinks=[...document.querySelectorAll('nav.top ul a')];
-// 종이마다 끝까지 읽은 뒤 멈추고, 다음 종이가 그 위로 올라온다
-function stick(){acts.forEach(a=>{a.style.top=Math.min(84,innerHeight-a.offsetHeight-24)+'px';});}
-stick(); addEventListener('resize',stick); addEventListener('load',stick);
 function mark(){
   let cur=0; acts.forEach((a,i)=>{if(a.getBoundingClientRect().top<innerHeight*0.5)cur=i;});
-  acts.forEach((a,i)=>a.classList.toggle('covered',i<cur && acts[i+1].getBoundingClientRect().top<innerHeight*0.7));
-  tabLinks.forEach((a,k)=>a.classList.toggle('on',k===cur)); navLinks.forEach((a,k)=>a.classList.toggle('on',k===cur));
+    tabLinks.forEach((a,k)=>a.classList.toggle('on',k===cur)); navLinks.forEach((a,k)=>a.classList.toggle('on',k===cur));
 }
 addEventListener('scroll',mark,{passive:true}); mark();
 </script>
