@@ -495,7 +495,7 @@ sheets.forEach((s,i)=>{
 });
 let cur=Math.min(N-1,Math.max(0,(parseInt(location.hash.slice(1))||1)-1)), busy=false;
 function watch(s){
-  const sc=s.querySelector('.scroll'), r=sc.getBoundingClientRect(), mid=r.top+r.height*0.3;
+  const sc=s.querySelector('.scroll'), r=sc.getBoundingClientRect(), mid=r.top+90;
   let on=secs(s)[0];
   secs(s).forEach(e=>{if(e.getBoundingClientRect().top<=mid)on=e;});
   if(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-2){const all=secs(s);on=all[all.length-1];}
