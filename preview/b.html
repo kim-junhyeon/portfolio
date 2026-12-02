@@ -53,7 +53,7 @@ nav.top a.navpdf:hover{background:var(--tab2);color:var(--ink)}
 .head div:last-child{border-right:0;text-align:right}
 .head b{display:block;font-size:11px;color:var(--dir);font-weight:600}
 .head span{font-weight:700}
-.scroll{flex:1;min-height:0;overflow-y:auto;scroll-behavior:smooth}
+.scroll{position:relative;flex:1;min-height:0;overflow-y:auto;scroll-behavior:smooth}
 .pad{padding:34px 48px 0}
 
 /* 장 탭과 장 안 목차: 묶음 오른쪽 */
@@ -494,12 +494,16 @@ sheets.forEach((s,i)=>{
   const sc=s.querySelector('.scroll'); sc.addEventListener('scroll',()=>watch(s),{passive:true});
 });
 let cur=Math.min(N-1,Math.max(0,(parseInt(location.hash.slice(1))||1)-1)), busy=false;
+// 좌표는 화면 배율과 상관없는 offsetTop 기준으로 계산한다 (큰 화면 확대 대응)
+function topOf(el,sc){let y=0;while(el&&el!==sc){y+=el.offsetTop;el=el.offsetParent;}return y;}
+let picked=null, pickedAt=0;
 function watch(s){
-  const sc=s.querySelector('.scroll'), r=sc.getBoundingClientRect(), mid=r.top+90;
-  let on=secs(s)[0];
-  secs(s).forEach(e=>{if(e.getBoundingClientRect().top<=mid)on=e;});
-  if(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-2){const all=secs(s);on=all[all.length-1];}
-  s.querySelectorAll('.toc a,.scs button').forEach(b=>b.classList.toggle('on',b.dataset.k===on.dataset.sec));
+  const sc=s.querySelector('.scroll'), list=secs(s), mid=sc.scrollTop+sc.clientHeight/2;
+  let on=list[0];
+  list.forEach(e=>{if(topOf(e,sc)<=mid)on=e;});
+  if(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-2)on=list[list.length-1];
+  if(picked&&list.includes(picked)&&performance.now()-pickedAt<1500)on=picked;
+  s.querySelectorAll('.scs button').forEach(b=>b.classList.toggle('on',b.dataset.k===on.dataset.sec));
   toc.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.k===on.dataset.sec));
   s.querySelectorAll('.proj').forEach(p=>p.classList.toggle('lit',p===on));
 }
@@ -524,7 +528,10 @@ document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]'); if(g){e.preventDefault();go(+g.dataset.go);return;}
   const k=e.target.closest('.toc a,.scs button'); if(k){e.preventDefault();
     const s=sheets[cur], el=secs(s).find(x=>x.dataset.sec===k.dataset.k), sc=s.querySelector('.scroll');
-    sc.scrollTop+=el.getBoundingClientRect().top-sc.getBoundingClientRect().top-(el.classList.contains('poster')?0:24);}
+    const t=topOf(el,sc), h=el.offsetHeight;
+    // 화면 가운데에 오게. 화면보다 긴 칸은 머리가 보이게 위에 맞춘다
+    sc.scrollTop = h<sc.clientHeight ? t-(sc.clientHeight-h)/2 : t-24;
+    picked=el; pickedAt=performance.now(); watch(s);}
 
 });
 // 장 끝에서 더 내리면 다음 장, 장 맨 위에서 더 올리면 앞 장. 얼마나 더 내려야 하는지 막대로 보여 준다
