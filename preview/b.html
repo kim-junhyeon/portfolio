@@ -66,20 +66,18 @@ nav.top a.on{color:#FF8A7A}
 .doc dd{margin:0}
 .part{font-size:15px;margin:8px 0 18px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
 .part:not(:first-of-type){margin-top:56px}
-details{margin-top:4px}
-details summary{cursor:pointer;font-weight:700;color:var(--tab);font-size:15px;list-style:none;display:inline-block}
-details summary::-webkit-details-marker{display:none}
-details summary::after{content:" 열기";font-weight:500;color:var(--dir);font-size:13px}
-details[open] summary::after{content:" 닫기"}
-details ul{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px dashed #C9C6CF;font-size:14px;line-height:1.9}
-details ul.many{columns:2;column-gap:20px}
-details li a{text-decoration:none}
-details li a:hover{text-decoration:underline}
-details li.pg a{font-weight:700}
+.docs{margin-top:6px;display:flex;flex-direction:column;gap:4px}
+.docs>b{display:block;font-size:13px;color:var(--dir);font-weight:600}
+.docs ul{list-style:none;margin:0;padding:0;font-size:14.5px;line-height:1.9}
+.docs ul.many{columns:2;column-gap:20px;font-size:14px}
+.docs li a{text-decoration:none;font-weight:600}
+.docs li a:hover{text-decoration:underline}
+.docs li.pg a{color:var(--tab)}
+.docs li .demo{display:block;margin:2px 0 6px 14px;padding-left:10px;border-left:2px solid var(--tab);font-size:13.5px;line-height:1.6;color:#4A4752}
+.docs li .demo a{color:var(--tab)}
 .doc .bd .go{display:inline-block;margin-top:10px}
 .doc .go{font-weight:700;color:var(--tab);text-decoration:none;font-size:15px}
 .doc .go:hover{text-decoration:underline}
-.doc .docs{display:flex;gap:18px;flex-wrap:wrap}
 
 .cv{display:grid;grid-template-columns:180px 1fr;gap:34px}
 .cv img{width:100%;border-radius:4px;display:block}
@@ -119,6 +117,9 @@ details li.pg a{font-weight:700}
 .steps{list-style:none;counter-reset:s;margin:0;padding:0}
 .steps li{counter-increment:s;display:grid;grid-template-columns:34px 96px 1fr;gap:0 10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 .steps li::before{content:counter(s);font-family:'Gowun Batang',serif;color:var(--tab);font-size:17px}
+.sc{display:grid;grid-template-columns:64px 1fr;gap:10px 14px;margin:0;font-size:15.5px;line-height:1.7}
+.sc dt{font-weight:700;color:var(--tab)}
+.sc dd{margin:0}
 .ai{width:100%;border-collapse:collapse;font-size:15px}
 .ai th{text-align:left;color:var(--dir);font-weight:600;font-size:13.5px;padding:0 10px 8px 0}
 .ai td{padding:11px 10px 11px 0;border-top:1px solid var(--line);vertical-align:top}
@@ -137,21 +138,6 @@ details li.pg a{font-weight:700}
 .one{display:grid;grid-template-columns:96px 1fr;margin:0 0 40px;padding-bottom:30px;border-bottom:1px solid var(--line)}
 .one .who{font-weight:800;font-size:15px;padding-top:6px}
 .one p{margin:0;font-family:'Gowun Batang',serif;font-size:22px;line-height:1.75}
-/* 큐 번호 */
-[data-cue]{position:relative}
-[data-cue]::before{content:attr(data-cue);position:absolute;left:-62px;top:0;font-family:Pretendard,sans-serif;font-size:12px;font-weight:800;color:#C8372D;border:1.5px solid #C8372D;border-radius:4px;padding:0 5px;line-height:18px}
-.doc[data-cue]::before{top:14px}
-.cues{position:fixed;top:520px;left:calc(50% + 444px);z-index:9;list-style:none;margin:0;padding:0;font-size:13px;width:150px}
-.cues li a{display:flex;gap:8px;padding:3px 0;text-decoration:none;color:#9A96A3}
-.cues li a b{color:#C8372D;width:30px}
-.cues li a.on{color:#fff;font-weight:700}
-/* 프로젝트 지도 */
-.map{margin:0 0 44px}
-.map svg{width:100%;height:auto;display:block}
-.map text{font-family:Pretendard,sans-serif;fill:#1D1C20}
-.map a .mk{cursor:pointer}
-.map a:hover text{fill:#C8372D}
-.map figcaption{font-size:13px;color:var(--dir);margin-top:6px}
 </style>
 </head>
 <body>
@@ -167,7 +153,7 @@ details li.pg a{font-weight:700}
 <div><div class="act">제1장 이력서</div><h1>김준현</h1><p class="role">게임 기획 (콘텐츠, 시스템) 신입</p></div>
 <div class="meta"><a href="mailto:junhyeon.kim.work@gmail.com">junhyeon.kim.work@gmail.com</a><br><a href="../files/portfolio.pdf?v=1201" target="_blank" rel="noopener">포트폴리오 PDF</a></div>
 </div>
-<div class="intro" id="q1" data-cue="Q1" data-name="소개">
+<div class="intro" id="q1">
 <img src="../assets/img/photo.png" alt="김준현 사진">
 <div>
 <p class="tagline">오래 남는 순간은 우연이 아니라 설계입니다.</p>
@@ -176,7 +162,7 @@ details li.pg a{font-weight:700}
 </div>
 <div class="cols">
 <section>
-<h4 id="q2" data-cue="Q2" data-name="학력과 경력">학력</h4>
+<h4 id="q2">학력</h4>
 <dl><dt>2018.03 ~ 2023.03</dt><dd><b>가톨릭관동대학교 방송연예학과</b> 연출전공 학사</dd>
 <dt>2015.03 ~ 2018.02</dt><dd><b>강릉고등학교</b> 졸업</dd></dl>
 <h4>교육</h4>
@@ -189,11 +175,11 @@ details li.pg a{font-weight:700}
 <dt>외국어</dt><dd>일본어 일상회화</dd></dl>
 </section>
 <section>
-<h4 id="q3" data-cue="Q3" data-name="연출과 공연 기획">연출, 공연 기획</h4>
+<h4 id="q3">연출, 공연 기획</h4>
 <dl><dt>2021</dt><dd><b>「벚꽃동산」 연출</b><span>출연과 스태프 약 30명, 2개월, 40석 7회 공연 전석 만석</span></dd>
 <dt>2021</dt><dd><b>극단 임영씨어터 「하멜린」</b> 대표, 기획, 운영, 정산<span>보조금 300만 원 집행과 정산, 4회 공연</span></dd>
 <dt>2019 ~</dt><dd><b>학교 공연 연출 3작품</b><span>「임차인」(첫 연출), 「날 보러 와요」, 「밑바닥에서」</span></dd></dl>
-<h4 id="q4" data-cue="Q4" data-name="프로젝트와 툴">프로젝트</h4>
+<h4 id="q4">프로젝트</h4>
 <dl><dt>2026.11</dt><dd><b>메모리 엔더</b> 웹 게임, 개인<span>기획, AI 협업 구현, 웹 배포 (6일)</span></dd>
 <dt>2026.09 ~ 12</dt><dd><b>Aftermath</b> Unity, 5인 팀<span>컨셉 원안, 콘텐츠 기획</span></dd>
 <dt>2026.09</dt><dd><b>잔향 (Echo)</b> Unity 6, 개인<span>기획, 레벨 디자인 (방 30개)</span></dd>
@@ -217,9 +203,9 @@ details li.pg a{font-weight:700}
 <p class="pline">연출에서 기획으로</p>
 <dl class="credits"><dt>연출</dt><dd>「임차인」, 「날 보러 와요」, 「밑바닥에서」, 「벚꽃동산」</dd><dt>기획</dt><dd>극단 임영씨어터 「하멜린」, 게임 기획 교육과정</dd><dt>기간</dt><dd>2018 ~ 2026</dd></dl>
 </div>
-<div class="one" id="q5" data-cue="Q5" data-name="연출에서 기획으로"><span class="who">김준현</span><p>방송연예학과에서 연극 연출을 하며, 한 장면의 감정을 위해 조명과 음향의 타이밍, 배우의 동선을 계속 연구했습니다. 그 경험을 플레이어가 직접 움직이는 게임에서 쓰고 싶어 게임 기획을 시작했습니다.</p></div>
+<div class="one" id="q5"><span class="who">김준현</span><p>방송연예학과에서 연극 연출을 하며, 한 장면의 감정을 위해 조명과 음향의 타이밍, 배우의 동선을 계속 연구했습니다. 그 경험을 플레이어가 직접 움직이는 게임에서 쓰고 싶어 게임 기획을 시작했습니다.</p></div>
 <section class="blk">
-<h4 id="q6" data-cue="Q6" data-name="지나온 길">지나온 길</h4>
+<h4 id="q6">지나온 길</h4>
 <ol class="hist">
 <li><span class="y">2018</span><div><p><i>학업</i>가톨릭관동대학교 방송연예학과 입학 (연출전공)</p><p><i>배우</i>「택시드리벌」</p></div></li>
 <li><span class="y">2019</span><div><p><i>배우</i>「그을린 사랑」, 「필로우맨」</p><p class="d"><i>연출</i>「임차인」 첫 연출</p></div></li>
@@ -230,8 +216,17 @@ details li.pg a{font-weight:700}
 <li class="g"><span class="y">2026</span><div><p><i>교육</i>디벨로켓 게임 기획 교육과정 (2026.04 ~ 12 수료 예정)</p><p><i>프로젝트</i>WHO AM I? (04), 잔향 (09), Aftermath (09 ~ 12), 메모리 엔더 (11)</p></div></li>
 </ol>
 </section>
+<section class="blk scene">
+<h4>연출 장면 「임차인」 마지막 하이라이트</h4>
+<dl class="sc">
+<dt>의도</dt><dd>관객이 울기를 바랐습니다. 슬픈 장면에 슬픈 음악과 블루 조명을 까는 것은 식상하고, 관객이 지칠 거라고 판단했습니다.</dd>
+<dt>음향</dt><dd>우울한 곡 대신 리듬이 튀는 BGM을 골랐습니다.</dd>
+<dt>조명</dt><dd>그 장면의 주연 한 명에게만 강한 하이라이트를 주고, 주변은 아무것도 보이지 않게 어둡게 했습니다. 대사와 배우의 감정선에만 집중하도록 계산했습니다.</dd>
+<dt>결과</dt><dd>음악은 애잔하게 받아들여졌고, 객석에서는 배우밖에 보이지 않아 장면에 집중할 수밖에 없었습니다.</dd>
+</dl>
+</section>
 <section class="blk">
-<h4 id="q7" data-cue="Q7" data-name="일하는 방식">일하는 방식</h4>
+<h4 id="q7">일하는 방식</h4>
 <ol class="steps">
 <li><b>규칙부터</b><span>작업 방향을 정하는 세션을 먼저 열어 규칙 문서를 만들고, Claude 프로젝트에 넣어 둔다</span></li>
 <li><b>동기화</b><span>팀 작업은 깃허브, Jira, Confluence에서 읽어 와 진행 상황부터 맞춘다. 팀원 작업물을 건드리지 않도록 절차를 스킬로 고정</span></li>
@@ -240,7 +235,7 @@ details li.pg a{font-weight:700}
 </ol>
 </section>
 <section class="blk">
-<h4 id="q8" data-cue="Q8" data-name="AI 활용 범위">AI 활용 범위</h4>
+<h4 id="q8">AI 활용 범위</h4>
 <table class="ai"><tr><th>결과물</th><th>본인</th><th>AI (Claude)</th></tr>
 <tr><td>메모리 엔더</td><td>기획, 설계, 튜닝 결정, 플레이 테스트</td><td>코드, 사운드 합성, 문구, 문서 초안</td></tr>
 <tr><td>잔향</td><td>기획, 레벨 디자인, 수치 밸런싱</td><td>시스템, 기믹 코드</td></tr>
@@ -258,59 +253,40 @@ details li.pg a{font-weight:700}
 <dl class="credits"><dt>기획</dt><dd>메모리 엔더, Aftermath, 잔향, WHO AM I?</dd><dt>분석</dt><dd>트릭컬 리바이브</dd><dt>기간</dt><dd>2026.04 ~ 2026.12</dd></dl>
 </div>
 <div class="one"><span class="who">김준현</span><p>어떤 순간에 어떤 감정을 느끼게 할지 계산하고 배치하는 것이 기획의 역량이라고 생각합니다.</p></div>
-<figure class="map" id="q9" data-cue="Q9" data-name="프로젝트 지도">
-<svg viewBox="0 0 660 300" role="img" aria-label="프로젝트 무대 평면도. 위치 표시를 누르면 해당 기획서로 이동">
-<path d="M40 24 H620 V230 H40 Z" fill="none" stroke="#1D1C20" stroke-width="1.5"/>
-<path d="M20 230 H640" stroke="#1D1C20" stroke-width="3"/>
-<text x="330" y="262" font-size="12" fill="#7A7684" text-anchor="middle">객석</text>
-<circle cx="330" cy="120" r="62" fill="rgba(200,55,45,.06)" stroke="#C8372D" stroke-dasharray="3 5"/>
-<path d="M70 50 C120 60 150 80 190 92" fill="none" stroke="#7A7684" stroke-dasharray="5 5"/>
-<path d="M220 100 C260 108 280 112 300 116" fill="none" stroke="#7A7684" stroke-dasharray="5 5"/>
-<path d="M360 128 C400 140 430 152 458 160" fill="none" stroke="#7A7684" stroke-dasharray="5 5"/>
-<path d="M470 190 C420 210 330 212 250 198" fill="none" stroke="#7A7684" stroke-dasharray="5 5"/>
-<text x="64" y="44" font-size="12" fill="#7A7684">등장</text>
-<a href="#q13"><g class="mk"><path d="M192 96 H222 M207 81 V111" stroke="#6B5BD6" stroke-width="5"/><text x="207" y="70" font-size="13" font-weight="700" text-anchor="middle">WHO AM I?</text></g></a>
-<a href="#q10"><g class="mk"><path d="M310 120 H350 M330 100 V140" stroke="#C8372D" stroke-width="6"/><text x="330" y="168" font-size="15" font-weight="800" text-anchor="middle">메모리 엔더</text></g></a>
-<a href="#q11"><g class="mk"><path d="M458 170 H488 M473 155 V185" stroke="#1E9C96" stroke-width="5"/><text x="500" y="175" font-size="13" font-weight="700">Aftermath</text></g></a>
-<a href="#q12"><g class="mk"><path d="M228 192 H258 M243 177 V207" stroke="#D2465E" stroke-width="5"/><text x="243" y="166" font-size="13" font-weight="700" text-anchor="middle">잔향</text></g></a>
-<a href="#q14"><g class="mk"><path d="M548 80 H578 M563 65 V95" stroke="#4E9A3A" stroke-width="5"/><text x="563" y="54" font-size="13" font-weight="700" text-anchor="middle">트릭컬 분석</text></g></a>
-</svg>
-<figcaption>위치 표시를 누르면 그 기획서로 내려갑니다.</figcaption>
-</figure>
 <h4 class="part">기획 프로젝트</h4>
-<section class="doc" id="q10" data-cue="Q10" data-name="메모리 엔더">
+<section class="doc" id="q10">
 <div class="hd"><div><small>기획서 1 / 4</small><h3>메모리 엔더</h3></div><span class="k">개인 프로젝트, 웹 게임, 2026.11</span></div>
 <img src="../assets/img/me-climax.jpg" alt="메모리 엔더 클라이맥스 장면">
 <div class="bd">
 <aside class="note"><b>연출 노트</b>중심 감정은 연민과 갈등이다. 지워야 한다는 걸 알지만 지우고 싶지 않은 마음을, 플레이어가 마지막에 자기 손으로 결정하게 만든다.</aside>
-<div><dl><dt>역할</dt><dd>1인, 기획 전반 + AI 협업 구현</dd><dt>기간</dt><dd>6일 동안 기획, 구현, 웹 배포</dd><dt>근거</dt><dd>플레이 튜닝 35항목, 추리, 추격, 장례 3구간</dd></dl><details class="open"><summary>기획서 펼치기</summary><ul><li><a href="../files/memory-ender-gdd.pdf" target="_blank" rel="noopener">게임 기획서 PDF</a></li><li class="pg"><a href="../projects/memory-ender.html">프로젝트 상세 페이지</a></li></ul></details><a class="go" href="https://sei-ban.github.io/memory-ender/?v=1124" target="_blank" rel="noopener">바로 플레이 (약 5분)</a></div></div>
-</section><section class="doc" id="q11" data-cue="Q11" data-name="Aftermath">
+<div><dl><dt>역할</dt><dd>1인, 기획 전반 + AI 협업 구현</dd><dt>기간</dt><dd>6일 동안 기획, 구현, 웹 배포</dd><dt>근거</dt><dd>플레이 튜닝 35항목, 추리, 추격, 장례 3구간</dd></dl><div class="docs"><b>기획서</b><ul><li><a href="../files/memory-ender-gdd.pdf" target="_blank" rel="noopener">게임 기획서 PDF</a></li><li class="pg"><a href="../projects/memory-ender.html">프로젝트 상세 페이지</a></li></ul></div><a class="go" href="https://sei-ban.github.io/memory-ender/?v=1124" target="_blank" rel="noopener">바로 플레이 (약 5분)</a></div></div>
+</section><section class="doc" id="q11">
 <div class="hd"><div><small>기획서 2 / 4</small><h3>Aftermath</h3></div><span class="k">5인 팀, Unity, 2026.09 ~ 12</span></div>
 <img src="../assets/img/af-battle-full.jpg" alt="Aftermath 밤 전투 화면">
 <div class="bd">
 <aside class="note"><b>연출 노트</b>기능은 장마다 하나씩 켭니다. 2장 영지, 3장 낮과 밤, 4장 필드, 5장 외교, 6장 부대 순서입니다.</aside>
-<div><dl><dt>역할</dt><dd>컨셉 원안, 콘텐츠 기획</dd><dt>장르</dt><dd>3인 온라인 협동 타워 디펜스</dd><dt>근거</dt><dd>기획 문서 40여 건, 규칙 변경 요청 73건, Jira 담당 이슈 37건</dd></dl><details class="open"><summary>기획서 펼치기</summary><ul class="many"><li><a href="../files/aftermath/concept-ideation.pdf?v=1127c" target="_blank" rel="noopener">컨셉 아이데이션 문서 (본인 원안) 4쪽</a></li><li><a href="../files/aftermath/concept-onepager.pdf?v=1127b" target="_blank" rel="noopener">컨셉 원페이저 (원안 김준현, 편집 팀원) 5쪽</a></li><li><a href="../files/aftermath/policy-card-plan.pdf" target="_blank" rel="noopener">귀족 정책 카드 기획 초안 10쪽</a></li><li><a href="../files/aftermath/policy-card-ui-request.pdf" target="_blank" rel="noopener">귀족 정책 카드 UI 요청서 6쪽</a></li><li><a href="../files/aftermath/policy-card-impl-request.pdf" target="_blank" rel="noopener">귀족 정책 카드 구현 요청서 12쪽</a></li><li><a href="../files/aftermath/campaign-overview.pdf" target="_blank" rel="noopener">프롤로그 캠페인 전체 기획서 7쪽</a></li><li><a href="../files/aftermath/campaign-ch1.pdf" target="_blank" rel="noopener">프롤로그 캠페인 1장 세부기획서 24쪽</a></li><li><a href="../files/aftermath/campaign-ch2.pdf" target="_blank" rel="noopener">프롤로그 캠페인 2장 세부기획서 24쪽</a></li><li><a href="../files/aftermath/campaign-ch3.pdf" target="_blank" rel="noopener">프롤로그 캠페인 3장 세부기획서 15쪽</a></li><li><a href="../files/aftermath/campaign-ch4.pdf" target="_blank" rel="noopener">프롤로그 캠페인 4장 세부기획서 19쪽</a></li><li><a href="../files/aftermath/campaign-ch5.pdf" target="_blank" rel="noopener">프롤로그 캠페인 5장 세부기획서 18쪽</a></li><li><a href="../files/aftermath/campaign-ch6.pdf" target="_blank" rel="noopener">프롤로그 캠페인 6장 세부기획서 17쪽</a></li><li><a href="../files/aftermath/king-content-detail.pdf" target="_blank" rel="noopener">국왕 콘텐츠 세부기획서 17쪽</a></li><li><a href="../files/aftermath/king-automation-plan.pdf" target="_blank" rel="noopener">국왕 자동화 기획서 4쪽</a></li><li><a href="../files/aftermath/knight-plan.pdf" target="_blank" rel="noopener">기사 추가 콘텐츠 기획서 7쪽</a></li><li><a href="../files/aftermath/knight-detail.pdf" target="_blank" rel="noopener">기사 콘텐츠 세부기획서 11쪽</a></li><li><a href="../files/aftermath/noble-plan.pdf" target="_blank" rel="noopener">귀족 추가 콘텐츠 기획서 13쪽</a></li><li><a href="../files/aftermath/noble-detail.pdf" target="_blank" rel="noopener">귀족 콘텐츠 세부기획서 19쪽</a></li><li><a href="../files/aftermath/unit-detail.pdf" target="_blank" rel="noopener">아군 NPC와 몬스터 유닛 세부기획서 18쪽</a></li><li><a href="../files/aftermath/equipment-plan.pdf" target="_blank" rel="noopener">장비 시스템 기획서 7쪽</a></li><li><a href="../files/aftermath/equipment-datatable.pdf" target="_blank" rel="noopener">장비 데이터테이블 v1 6쪽</a></li><li><a href="../files/aftermath/equipment-impl-request.pdf" target="_blank" rel="noopener">장비 구현 요청서 7쪽</a></li><li><a href="../files/aftermath/equipment-art-request.pdf" target="_blank" rel="noopener">장비 아트 요청서 9쪽</a></li><li><a href="../files/aftermath/skilltree-revision.pdf" target="_blank" rel="noopener">스킬트리 보완 기획서 12쪽</a></li><li><a href="../files/aftermath/skilltree-revision-impl.pdf" target="_blank" rel="noopener">스킬트리 보완 구현 요청서 11쪽</a></li><li><a href="../files/aftermath/tutorial-plan.pdf" target="_blank" rel="noopener">튜토리얼 기획서 18쪽</a></li><li><a href="../files/aftermath/tutorial-wireframe.pdf" target="_blank" rel="noopener">튜토리얼 와이어프레임 20쪽</a></li><li><a href="../files/aftermath/conscription-proposal.pdf" target="_blank" rel="noopener">징집 권한 이전 제안서 6쪽</a></li><li><a href="../files/aftermath/embassy-removal-proposal.pdf" target="_blank" rel="noopener">대사관 건물 삭제 제안 6쪽</a></li><li class="pg"><a href="../projects/aftermath.html">프로젝트 상세 페이지</a></li></ul></details></div></div>
-</section><section class="doc" id="q12" data-cue="Q12" data-name="잔향">
+<div><dl><dt>역할</dt><dd>컨셉 원안, 콘텐츠 기획</dd><dt>장르</dt><dd>3인 온라인 협동 타워 디펜스</dd><dt>근거</dt><dd>기획 문서 40여 건, 규칙 변경 요청 73건, Jira 담당 이슈 37건</dd></dl><div class="docs"><b>기획서</b><ul class="many"><li><a href="../files/aftermath/concept-ideation.pdf?v=1127c" target="_blank" rel="noopener">컨셉 아이데이션 문서 (본인 원안) 4쪽</a></li><li><a href="../files/aftermath/concept-onepager.pdf?v=1127b" target="_blank" rel="noopener">컨셉 원페이저 (원안 김준현, 편집 팀원) 5쪽</a></li><li><a href="../files/aftermath/policy-card-plan.pdf" target="_blank" rel="noopener">귀족 정책 카드 기획 초안 10쪽</a></li><li><a href="../files/aftermath/policy-card-ui-request.pdf" target="_blank" rel="noopener">귀족 정책 카드 UI 요청서 6쪽</a></li><li><a href="../files/aftermath/policy-card-impl-request.pdf" target="_blank" rel="noopener">귀족 정책 카드 구현 요청서 12쪽</a></li><li><a href="../files/aftermath/campaign-overview.pdf" target="_blank" rel="noopener">프롤로그 캠페인 전체 기획서 7쪽</a></li><li><a href="../files/aftermath/campaign-ch1.pdf" target="_blank" rel="noopener">프롤로그 캠페인 1장 세부기획서 24쪽</a></li><li><a href="../files/aftermath/campaign-ch2.pdf" target="_blank" rel="noopener">프롤로그 캠페인 2장 세부기획서 24쪽</a></li><li><a href="../files/aftermath/campaign-ch3.pdf" target="_blank" rel="noopener">프롤로그 캠페인 3장 세부기획서 15쪽</a></li><li><a href="../files/aftermath/campaign-ch4.pdf" target="_blank" rel="noopener">프롤로그 캠페인 4장 세부기획서 19쪽</a></li><li><a href="../files/aftermath/campaign-ch5.pdf" target="_blank" rel="noopener">프롤로그 캠페인 5장 세부기획서 18쪽</a></li><li><a href="../files/aftermath/campaign-ch6.pdf" target="_blank" rel="noopener">프롤로그 캠페인 6장 세부기획서 17쪽</a></li><li><a href="../files/aftermath/king-content-detail.pdf" target="_blank" rel="noopener">국왕 콘텐츠 세부기획서 17쪽</a></li><li><a href="../files/aftermath/king-automation-plan.pdf" target="_blank" rel="noopener">국왕 자동화 기획서 4쪽</a></li><li><a href="../files/aftermath/knight-plan.pdf" target="_blank" rel="noopener">기사 추가 콘텐츠 기획서 7쪽</a></li><li><a href="../files/aftermath/knight-detail.pdf" target="_blank" rel="noopener">기사 콘텐츠 세부기획서 11쪽</a></li><li><a href="../files/aftermath/noble-plan.pdf" target="_blank" rel="noopener">귀족 추가 콘텐츠 기획서 13쪽</a></li><li><a href="../files/aftermath/noble-detail.pdf" target="_blank" rel="noopener">귀족 콘텐츠 세부기획서 19쪽</a></li><li><a href="../files/aftermath/unit-detail.pdf" target="_blank" rel="noopener">아군 NPC와 몬스터 유닛 세부기획서 18쪽</a></li><li><a href="../files/aftermath/equipment-plan.pdf" target="_blank" rel="noopener">장비 시스템 기획서 7쪽</a></li><li><a href="../files/aftermath/equipment-datatable.pdf" target="_blank" rel="noopener">장비 데이터테이블 v1 6쪽</a></li><li><a href="../files/aftermath/equipment-impl-request.pdf" target="_blank" rel="noopener">장비 구현 요청서 7쪽</a></li><li><a href="../files/aftermath/equipment-art-request.pdf" target="_blank" rel="noopener">장비 아트 요청서 9쪽</a></li><li><a href="../files/aftermath/skilltree-revision.pdf" target="_blank" rel="noopener">스킬트리 보완 기획서 12쪽</a></li><li><a href="../files/aftermath/skilltree-revision-impl.pdf" target="_blank" rel="noopener">스킬트리 보완 구현 요청서 11쪽</a></li><li><a href="../files/aftermath/tutorial-plan.pdf" target="_blank" rel="noopener">튜토리얼 기획서 18쪽</a></li><li><a href="../files/aftermath/tutorial-wireframe.pdf" target="_blank" rel="noopener">튜토리얼 와이어프레임 20쪽</a></li><li><a href="../files/aftermath/conscription-proposal.pdf" target="_blank" rel="noopener">징집 권한 이전 제안서 6쪽</a></li><li><a href="../files/aftermath/embassy-removal-proposal.pdf" target="_blank" rel="noopener">대사관 건물 삭제 제안 6쪽</a></li><li class="pg"><a href="../projects/aftermath.html">프로젝트 상세 페이지</a></li></ul></div></div></div>
+</section><section class="doc" id="q12">
 <div class="hd"><div><small>기획서 3 / 4</small><h3>잔향 (Echo)</h3></div><span class="k">개인 프로젝트, Unity 6, 2026.09</span></div>
 <img src="../assets/img/echo-tower.jpg" alt="잔향 잔향 2단 탑 화면">
 <div class="bd">
 <aside class="note"><b>연출 노트</b>목표 감정은 "내 계획이 맞아떨어지는 순간의 쾌감".</aside>
-<div><dl><dt>역할</dt><dd>기획, 레벨 디자인 + AI 협업 구현</dd><dt>장르</dt><dd>시간 루프 퍼즐 플랫포머</dd><dt>근거</dt><dd>방 30개, 기믹 10종 이상, 1주</dd></dl><details class="open"><summary>기획서 펼치기</summary><ul><li><a href="../files/echo-concept.pdf" target="_blank" rel="noopener">컨셉 기획서 PDF</a></li><li><a href="../files/echo-wbs.pdf" target="_blank" rel="noopener">WBS PDF</a></li><li class="pg"><a href="../projects/echo.html">프로젝트 상세 페이지</a></li></ul></details></div></div>
-</section><section class="doc" id="q13" data-cue="Q13" data-name="WHO AM I?">
+<div><dl><dt>역할</dt><dd>기획, 레벨 디자인 + AI 협업 구현</dd><dt>장르</dt><dd>시간 루프 퍼즐 플랫포머</dd><dt>근거</dt><dd>방 30개, 기믹 10종 이상, 1주</dd></dl><div class="docs"><b>기획서</b><ul><li><a href="../files/echo-concept.pdf" target="_blank" rel="noopener">컨셉 기획서 PDF</a></li><li><a href="../files/echo-wbs.pdf" target="_blank" rel="noopener">WBS PDF</a></li><li class="pg"><a href="../projects/echo.html">프로젝트 상세 페이지</a></li></ul></div></div></div>
+</section><section class="doc" id="q13">
 <div class="hd"><div><small>기획서 4 / 4</small><h3>WHO AM I?</h3></div><span class="k">5인 팀, Ren'Py, 2026.04</span></div>
 <img src="../assets/img/who-lobby.jpg" alt="WHO AM I? 로비 화면">
 <div class="bd">
 <aside class="note"><b>연출 노트</b>방을 지날수록 호감, 의심, 혼란이 쌓이고, 마지막 방의 정체 공개가 선택으로 이어진다.</aside>
-<div><dl><dt>역할</dt><dd>시스템, 레벨 디자인</dd><dt>장르</dt><dd>추리 미스터리 비주얼 노벨</dd><dt>근거</dt><dd>여섯 방의 감정 단계와 배치 순서, 엔딩 3종 기획</dd></dl><details class="open"><summary>기획서 펼치기</summary><ul><li><a href="../files/whoami-level-design.pdf" target="_blank" rel="noopener">시스템 & 레벨 디자인 기획서 PDF</a></li><li class="pg"><a href="../projects/whoami.html">프로젝트 상세 페이지</a></li></ul></details></div></div>
+<div><dl><dt>역할</dt><dd>시스템, 레벨 디자인</dd><dt>장르</dt><dd>추리 미스터리 비주얼 노벨</dd><dt>근거</dt><dd>여섯 방의 감정 단계와 배치 순서, 엔딩 3종 기획</dd></dl><div class="docs"><b>기획서</b><ul><li><a href="../files/whoami-level-design.pdf" target="_blank" rel="noopener">시스템 & 레벨 디자인 기획서 PDF</a></li><li class="pg"><a href="../projects/whoami.html">프로젝트 상세 페이지</a></li></ul></div></div></div>
 </section>
 <h4 class="part">분석 및 제안</h4>
-<section class="doc" id="q14" data-cue="Q14" data-name="트릭컬 리바이브 분석">
+<section class="doc" id="q14">
 <div class="hd"><div><small>분석 및 제안</small><h3>트릭컬 리바이브 분석과 개선 제안</h3></div><span class="k">트릭컬 리바이브 (에피드게임즈)</span></div>
 <img src="../assets/img/tc-main.png" alt="트릭컬 리바이브 메인 화면">
 <div class="bd">
 <aside class="note"><b>연출 노트</b>복귀 콘텐츠가 만든 동기는 왜 메인 화면에서 끊기는가.</aside>
 <div><dl><dt>범위</dt><dd>복귀 후 첫 이틀. 복귀 스토리부터 복귀 보상, 알림, 일일 퀘스트까지</dd><dt>근거</dt><dd>플레이 녹화 19분 12초, 하루 루틴 실측</dd></dl>
-<details class="open"><summary>기획서 펼치기</summary><ul><li><a href="../files/trickcal/trickcal-revive-analysis-v0.1.pdf" target="_blank" rel="noopener">트릭컬 리바이브 분석과 개선 제안 (PDF 8쪽)</a></li><li><a href="../files/trickcal/trickcal-fatima-proposal.pdf" target="_blank" rel="noopener">트릭컬 파티마 적용 제안 (PDF 4쪽)</a></li><li><a href="../files/trickcal/demo/index.html" target="_blank" rel="noopener">파티마 적용 제안 데모 해 보기 (화이트보드)</a></li></ul></details>
+<div class="docs"><b>기획서</b><ul><li><a href="../files/trickcal/trickcal-revive-analysis-v0.1.pdf" target="_blank" rel="noopener">트릭컬 리바이브 분석과 개선 제안 (PDF 8쪽)</a></li><li><a href="../files/trickcal/trickcal-fatima-proposal.pdf" target="_blank" rel="noopener">트릭컬 파티마 적용 제안 (PDF 4쪽)</a><span class="demo">제안한 화면 흐름을 문서로만 설명하지 않고, 직접 만든 데모로 보여 줍니다.<br><a href="../files/trickcal/demo/index.html" target="_blank" rel="noopener">데모 해 보기 (화이트보드)</a></span></li></ul></div>
 </div></div>
 </section>
 <div class="next"><span></span><a href="#act1">처음으로</a></div>
@@ -333,18 +309,6 @@ function mark(){
 }
 addEventListener('scroll',mark,{passive:true}); mark();
 
-const cueList=document.createElement('ul'); cueList.className='cues'; document.body.appendChild(cueList);
-const cueEls=[...document.querySelectorAll('[data-cue]')];
-function chapterOf(el){return acts.findIndex(a=>a.contains(el));}
-function drawCues(ch){cueList.innerHTML=cueEls.filter(e=>chapterOf(e)===ch).map(e=>`<li><a href="#${e.id}" data-id="${e.id}"><b>${e.dataset.cue}</b>${e.dataset.name}</a></li>`).join('');}
-let lastCh=-1;
-function cueMark(){
-  let cur=0; acts.forEach((a,i)=>{if(a.getBoundingClientRect().top<innerHeight*0.5)cur=i;});
-  if(cur!==lastCh){drawCues(cur);lastCh=cur;}
-  let on=null; cueEls.forEach(e=>{if(chapterOf(e)===cur && e.getBoundingClientRect().top<innerHeight*0.45)on=e.id;});
-  cueList.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.id===on));
-}
-addEventListener('scroll',cueMark,{passive:true}); cueMark();
 </script>
 </body>
 </html>
