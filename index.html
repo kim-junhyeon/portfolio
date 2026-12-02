@@ -606,6 +606,7 @@ addEventListener('scroll',()=>{
   document.querySelectorAll('nav.top ul a[data-go]').forEach((a,k)=>a.classList.toggle('on',k===c));
 },{passive:true});
 paint();
+if(MOBILE.matches&&cur>0)setTimeout(()=>sheets[cur].scrollIntoView(),50);
 </script>
 </body>
 </html>
