@@ -306,13 +306,47 @@ pages.append(f'''<section class="page">
 <tr><td>자기소개서</td><td>내용, 경험, 최종 문장 결정</td><td>질문, 문장 순서 정리, 글자 수 맞춤, 일부 문장 초안</td></tr></table>
 </div>{foot('WHO AM I?')}</section>''')
 
+# ===== 대본 디자인 (12/2): 사이트와 같은 남색 무대, 호박색 조명, 함렛 =====
+FONTS = open('/tmp/fonts/all.css', encoding='utf-8').read() if os.path.exists('/tmp/fonts/all.css') else ''
+css = FONTS + css + '''
+body{font-family:'Pretendard','Noto Sans CJK KR',sans-serif;color:#1B2233;background:#FDFCF8}
+.page{background:#FDFCF8}
+.hdr,.cov{background:#182033;overflow:hidden}
+.hdr::before,.cov::before{content:"";position:absolute;left:10mm;top:0;width:95mm;height:100%;background:linear-gradient(180deg,rgba(255,240,205,.28),rgba(255,240,205,.07) 75%,rgba(255,240,205,0));clip-path:polygon(41% 0,59% 0,100% 100%,0 100%);filter:blur(3px)}
+.cov{position:relative}
+.hdr>*,.cov>*{position:relative}
+.hdr .k,.cov .k{color:#E8A84E;letter-spacing:.12em;font-weight:700}
+.hdr h2,.cov h1,.cov .t{font-family:'Hahmlet',serif}
+.hdr .q,.cov .s{color:#E6E1DA}
+.hdr .tag{color:#E6E1DA}
+.cov .c{color:#B9BFCC}
+.stat{border:1px solid #E3E6EC;border-top:2.5px solid #1B2233;border-radius:0}
+.stat b{font-family:'Hahmlet',serif;color:#A3631A}
+.links{background:#F4F2EE;border-radius:0;border-left:2.5px solid #E8A84E}
+.links b{color:#1B2233}.links a{color:#A3631A}
+td,th{border-color:#E3E6EC}
+th{background:#1B2233}
+table.info td.h{background:#F4F2EE;color:#1B2233}
+h5{font-family:'Hahmlet',serif;color:#1B2233;border-left:0;padding-left:0;border-bottom:1.5px solid #1B2233;padding-bottom:1mm}
+.gal img{border-radius:0}
+.box{background:#182033;border-radius:0;border-left:3px solid #E8A84E}
+.box b{color:#E8A84E}
+.gbox,.side p{background:#F4F2EE;border-radius:0}
+.gbox b{color:#1B2233}
+.foot{border-color:#E3E6EC;color:#6B7287}
+.sec{color:#1B2233;border-color:#1B2233;letter-spacing:.2em}
+.card{border-radius:0;border-top:2.5px solid #1B2233}
+.card.hl{border-color:#E3E6EC;border-top-color:#E8A84E;background:#FBF1E2}
+.card .n{font-family:'Hahmlet',serif;color:#A3631A}
+.card h4{font-family:'Hahmlet',serif;color:#1B2233}
+'''
 html = f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>{css}</style></head><body>{"".join(pages)}</body></html>'
 open('/home/claude/pdfwork/portfolio_generic.html','w',encoding='utf-8').write(html)
 
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox','--allow-file-access-from-files'])
-    pg = b.new_page(); pg.goto('file:///home/claude/pdfwork/portfolio_generic.html'); pg.wait_for_timeout(800)
+    pg = b.new_page(); pg.goto('file:///home/claude/pdfwork/portfolio_generic.html'); pg.wait_for_timeout(2500)
     over = pg.evaluate('''()=>[...document.querySelectorAll('.page')].map((s,i)=>{const b=s.querySelector('.body');if(!b)return i+1+':-';const l=[...b.children].pop().getBoundingClientRect().bottom-s.getBoundingClientRect().top;return (i+1)+':'+Math.round(l)+'/'+Math.round(s.getBoundingClientRect().height-38)})''')
     print(' '.join(over))
     pg.pdf(path='/home/claude/pdfwork/portfolio.pdf', prefer_css_page_size=True, print_background=True)

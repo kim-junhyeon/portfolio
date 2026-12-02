@@ -31,7 +31,7 @@ def head(title, depth, active, scene=''):
     p = '../' * depth
     nav = [('index.html#1', '이력서', 'resume'), ('index.html#2', '지금까지 한 프로젝트', 'home'), ('index.html#3', '자기소개', 'about')]
     items = ''.join(f'<li><a href="{p}{h}" class="{"on" if k == active or (active == "analysis" and k == "home") else ""}">{t}</a></li>' for h, t, k in nav)
-    items += f'<li><a class="navpdf" href="{p}files/portfolio.pdf?v=1201" target="_blank" rel="noopener">PDF</a></li>'
+    items += f'<li><a class="navpdf" href="{p}files/portfolio.pdf?v=1202" target="_blank" rel="noopener">PDF</a></li>'
     return f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="콘텐츠, 시스템 기획자 김준현 포트폴리오">
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@ def head(title, depth, active, scene=''):
 def foot(depth):
     p = '../' * depth
     return f'''</article></main>
-<footer><div class="wrap"><span>김준현, junhyeon.kim.work@gmail.com</span><span><a href="{p}files/portfolio.pdf?v=1201">포트폴리오 PDF</a>, <a href="{GAME}" target="_blank" rel="noopener">메모리 엔더 플레이</a></span></div></footer>
+<footer><div class="wrap"><span>김준현, junhyeon.kim.work@gmail.com</span><span><a href="{p}files/portfolio.pdf?v=1202">포트폴리오 PDF</a>, <a href="{GAME}" target="_blank" rel="noopener">메모리 엔더 플레이</a></span></div></footer>
 <script src="{p}assets/site.js?v=10"></script></body></html>'''
 
 def card(pr, p):
