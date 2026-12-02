@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>트릭컬 파티마 적용 제안 데모 | 화이트보드 (일일 퀘스트)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brown:#4B3628; --parch:#F6EEDC; --parch2:#EADFC6;
+  --green:#5F9E34; --honey:#F0A23A; --red:#D9412B; --blue:#1d4fa3; --ink:#222;
+  --muted:#8a7766; --board:#fcfcf8; --frame:#c4c8ce;
+  --pen:"Nanum Pen Script","Nanum Pen",cursive;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--parch);color:var(--brown);font-family:"Gowun Dodum",sans-serif;line-height:1.6}
+header{max-width:900px;margin:0 auto;padding:28px 20px 4px}
+header .sub{color:var(--muted);font-size:14px}
+header h1{font-family:"Jua";font-weight:400;margin:4px 0 4px;font-size:30px}
+header p{margin:0;font-size:15px}
+main{max-width:900px;margin:0 auto;padding:18px 20px 12px}
+
+.wall{background:#efe2c6;border-radius:22px;padding:28px 28px 22px;position:relative}
+.board{position:relative;background:var(--board);border:14px solid var(--frame);border-radius:8px;
+  min-height:400px;padding:22px 34px 46px;box-shadow:0 8px 0 #b8b1a4}
+.board h2{margin:0 0 10px;font-family:var(--pen);font-weight:400;font-size:46px;color:var(--blue);line-height:1;
+  display:inline-block;border-bottom:3px solid var(--blue);padding-bottom:2px}
+.date{position:absolute;top:24px;right:34px;font-family:var(--pen);font-size:30px;color:#555}
+.tray{position:absolute;left:24px;right:24px;bottom:-14px;height:12px;background:#a9aeb5;border-radius:0 0 6px 6px}
+.markers{position:absolute;right:40px;bottom:8px;display:flex;gap:10px}
+.markers i{display:block;width:44px;height:9px;border-radius:5px}
+
+.q{display:flex;align-items:center;gap:14px;font-family:var(--pen);font-size:40px;line-height:1.5;color:var(--ink);min-height:60px}
+.q .w{position:relative;display:inline-block;white-space:nowrap;clip-path:inset(0 100% 0 0)}
+.q.written .w{clip-path:inset(0 0 0 0);transition:clip-path .7s steps(14,end)}
+.q .w::before{content:"";position:absolute;left:-4px;right:-4px;bottom:8px;height:14px;background:#ffe27a;border-radius:3px;z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.q.now .w::before{transform:scaleX(1)}
+.q .w svg{position:absolute;left:-6px;top:50%;width:calc(100% + 12px);height:22px;transform:translateY(-40%);overflow:visible;pointer-events:none}
+.q .w svg path{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600}
+.q.done .w svg path{stroke-dashoffset:0;transition:stroke-dashoffset .55s ease-in}
+.q.done{color:#8b8b8b}
+.q .end{font-size:38px;color:var(--red);transform:scale(0) rotate(-15deg);transition:transform .3s cubic-bezier(.3,1.8,.5,1) .5s}
+.q.done .end{transform:scale(1) rotate(-8deg)}
+.q .go{white-space:nowrap;font-family:"Jua";font-size:16px;background:var(--green);color:#fff;border:0;border-radius:12px;padding:5px 14px;cursor:pointer;
+  opacity:0;pointer-events:none;transition:opacity .25s}
+.q.now .go{opacity:1;pointer-events:auto}
+.q .go:focus-visible,button:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+
+.done-note{position:absolute;right:40px;top:96px;width:230px;height:150px;pointer-events:none}
+.done-note svg{width:100%;height:100%;overflow:visible}
+.done-note path{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900}
+.done-note .t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--pen);font-size:44px;color:var(--red);line-height:1.05;text-align:center;transform:rotate(-6deg);clip-path:inset(0 100% 0 0)}
+.done-note.on path{stroke-dashoffset:0;transition:stroke-dashoffset .8s ease-out}
+.done-note.on .t{clip-path:inset(0 0 0 0);transition:clip-path .7s steps(10,end) .6s}
+.eraser{position:absolute;top:0;left:-30%;width:28%;height:100%;background:linear-gradient(90deg,transparent,rgba(252,252,248,.98) 30%,rgba(252,252,248,.98) 70%,transparent);pointer-events:none;opacity:0}
+.eraser.run{opacity:1;animation:wipe .7s ease-in-out forwards}
+@keyframes wipe{to{left:102%}}
+
+.controls{display:flex;gap:10px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.btn{font-family:"Jua";font-size:16px;border:0;border-radius:14px;padding:8px 18px;cursor:pointer}
+.btn.b{background:var(--brown);color:var(--parch)}
+.btn.g{background:var(--green);color:#fff}
+.btn.h{background:var(--honey);color:var(--brown)}
+
+/* 바로 가기로 열리는 화면 */
+.sheet{position:fixed;inset:0;background:rgba(43,32,24,.5);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;padding:20px}
+.sheet.on{opacity:1;pointer-events:auto}
+.panel{background:var(--parch);border:4px solid var(--brown);border-radius:22px;width:min(380px,100%);padding:22px 24px;text-align:center;transform:translateY(20px);transition:transform .2s}
+.sheet.on .panel{transform:none}
+.panel .ico{font-size:44px;line-height:1}
+.panel h3{font-family:"Jua";font-weight:400;font-size:26px;margin:6px 0 2px}
+.panel p{margin:0 0 16px;font-size:14px;color:var(--muted)}
+
+.notes{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.notes div{background:#fffaf0;border:2px solid var(--parch2);border-radius:14px;padding:12px 14px;font-size:14px}
+.notes b{display:block;font-family:"Jua";font-weight:400;font-size:17px;color:var(--brown)}
+@media (max-width:700px){
+  .board{padding:16px 18px 40px;min-height:330px}
+  .board h2{font-size:36px}.date{font-size:24px;right:18px;top:18px}
+  .q{font-size:23px;min-height:42px;gap:6px}.q .end{font-size:24px}
+  .q .go{font-size:13px;padding:3px 8px;margin-left:auto}
+  .done-note{width:150px;height:105px;right:10px;top:74px}.done-note .t{font-size:29px}
+  .notes{grid-template-columns:1fr}
+  .wall{padding:18px 14px}
+}
+footer{max-width:900px;margin:0 auto;padding:6px 20px 32px;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="sub">김준현 / 트릭컬 파티마 적용 제안 데모</div>
+  <h1>화이트보드 (일일 퀘스트)</h1>
+  <p>별첨 2장의 화이트보드를 직접 해 볼 수 있게 만든 데모입니다. 초록 버튼으로 1번부터 오늘 할 일을 끝내 보세요.</p>
+</header>
+
+<main>
+  <div class="wall">
+    <div class="board" id="board" aria-label="화이트보드">
+      <h2>오늘 할 일</h2>
+      <div class="date" id="date">1일차</div>
+      <div id="list"></div>
+      <div class="done-note" id="stamp" aria-hidden="true"><svg viewBox="0 0 230 150" preserveAspectRatio="none"><path d="M118,10 C40,6 6,40 12,78 C18,122 80,146 140,138 C200,130 228,96 220,60 C212,24 168,8 110,14"/></svg><div class="t">오늘 할 일<br>끝!</div></div>
+      <div class="markers" aria-hidden="true"><i style="background:#222"></i><i style="background:#2b63c9"></i><i style="background:#d33"></i></div>
+      <div class="eraser" id="eraser"></div>
+      <div class="tray"></div>
+    </div>
+    <div class="controls">
+      <button class="btn b" id="next">다음 날로</button>
+      <button class="btn b" id="reset">처음부터</button>
+    </div>
+  </div>
+
+  <div class="notes">
+    <div><b>1번부터 순서대로</b>지금 할 일 한 줄만 형광펜으로 칠하고, 그 줄에만 바로 가기를 둔다.</div>
+    <div><b>끝내면 줄을 긋는다</b>퀘스트를 끝내고 돌아오면 마커로 줄이 그어지고 다음 줄로 넘어간다.</div>
+    <div><b>다 하면 마무리</b>네 줄을 모두 지우면 빨간 마커로 "오늘 할 일 끝!"이라고 적고 동그라미를 친다. 다음 날에는 보드를 지우고 새로 적는다.</div>
+  </div>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="panel">
+    <div class="ico" id="sIco" aria-hidden="true"></div>
+    <h3 id="sTitle"></h3>
+    <p id="sDesc"></p>
+    <button class="btn g" id="sDo"></button>
+    <button class="btn b" id="sClose">닫기</button>
+  </div>
+</div>
+
+<footer>퀘스트 이름은 공개된 트릭컬 파티마 정보를 바탕으로 한 가정입니다. 실제 게임 화면이 아닙니다.</footer>
+
+<script>
+const QUESTS = [
+  {text:"하역장 물품 받기",      place:"하역장",   ico:"📦", act:"물품 받기", desc:"오늘 들어온 물품이 쌓여 있다"},
+  {text:"탐험 1회 출발",         place:"탐험",     ico:"🚀", act:"탐험 출발", desc:"별님들이 출발을 기다리고 있다"},
+  {text:"부서에 별님 배치하기",  place:"부서 관리", ico:"🗂️", act:"별님 배치", desc:"빈자리가 하나 있다"},
+  {text:"연수원 1회 이용하기",   place:"연수원",   ico:"📚", act:"연수 1회", desc:"오늘의 연수가 준비되어 있다"},
+];
+let day=1, done=[], cur=null;
+const list=document.getElementById("list");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = ms => new Promise(r=>setTimeout(r, reduce?0:ms));
+
+function build(){
+  list.innerHTML="";
+  QUESTS.forEach((q,i)=>{
+    const row=document.createElement("div"); row.className="q"; row.id="q"+i;
+    row.innerHTML=`<span class="w">${i+1}. ${q.text}<svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0,12 C25,8 55,15 100,9"/></svg></span><span class="end" aria-hidden="true">끝!</span><button class="go">바로 가기</button>`;
+    row.querySelector(".go").onclick=()=>openQuest(i);
+    list.appendChild(row);
+  });
+}
+async function writeAll(){
+  for(let i=0;i<QUESTS.length;i++){ await wait(i?380:250); document.getElementById("q"+i).classList.add("written"); }
+  await wait(700); focusNow();
+}
+function nowIndex(){ return done.findIndex(d=>!d); }
+function focusNow(){
+  QUESTS.forEach((_,i)=>document.getElementById("q"+i).classList.toggle("now", i===nowIndex()));
+  const n=nowIndex();
+  if(n>=0){ const b=document.querySelector("#q"+n+" .go"); b.setAttribute("aria-label", `${n+1}번 ${QUESTS[n].text} 바로 가기`); }
+}
+function openQuest(i){
+  cur=i; const q=QUESTS[i];
+  document.getElementById("sIco").textContent=q.ico;
+  document.getElementById("sTitle").textContent=q.place;
+  document.getElementById("sDesc").textContent=q.desc;
+  document.getElementById("sDo").textContent=q.act;
+  document.getElementById("sheet").classList.add("on");
+  document.getElementById("sDo").focus();
+}
+function closeSheet(){ document.getElementById("sheet").classList.remove("on"); cur=null; }
+async function doQuest(){
+  const i=cur; closeSheet(); if(i==null || done[i]) return;
+  done[i]=true;
+  const row=document.getElementById("q"+i);
+  row.classList.remove("now");
+  await wait(250); row.classList.add("done");
+  await wait(900);
+  if(nowIndex()>=0){ focusNow(); document.querySelector(`#q${nowIndex()} .go`).focus(); }
+  else { document.getElementById("stamp").classList.add("on"); document.getElementById("next").focus(); }
+}
+async function newDay(d){
+  const er=document.getElementById("eraser");
+  er.classList.remove("run"); void er.offsetWidth; er.classList.add("run");
+  await wait(380);
+  day=d; done=QUESTS.map(()=>false);
+  document.getElementById("date").textContent=day+"일차";
+  document.getElementById("stamp").classList.remove("on");
+  build();
+  await wait(350); er.classList.remove("run");
+  writeAll();
+}
+document.getElementById("sDo").onclick=doQuest;
+document.getElementById("sClose").onclick=closeSheet;
+document.getElementById("sheet").onclick=e=>{ if(e.target.id==="sheet") closeSheet(); };
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeSheet(); });
+document.getElementById("next").onclick=()=>newDay(day+1);
+document.getElementById("reset").onclick=()=>newDay(1);
+done=QUESTS.map(()=>false); build(); writeAll();
+</script>
+</body>
+</html>
