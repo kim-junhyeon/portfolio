@@ -10,7 +10,8 @@
 <style>
 :root{--desk:#2B2A2E;--paper:#FDFDFB;--ink:#1D1C20;--dir:#7A7684;--tab:#C8372D;--line:#E4E2E7;--note:#FFF3A8;--stage:#141216}
 *{box-sizing:border-box}
-html,body{height:100%}
+html{height:var(--H,100vh)}
+body{height:100%}
 body{margin:0;background:var(--desk);font-family:Pretendard,sans-serif;color:var(--ink);word-break:keep-all;line-height:1.6;overflow:hidden}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid #FF8A7A;outline-offset:3px}
@@ -24,7 +25,7 @@ nav.top a.on{color:#FF8A7A}
 
 /* 가로 대본 묶음. 장 하나가 한 장, 장 안에서는 스크롤 */
 .stage{height:calc(100% - 60px);display:flex;align-items:center;justify-content:center}
-.bundle{position:relative;perspective:9000px;perspective-origin:50% 0;width:min(1240px,calc(100vw - 290px));height:calc(100vh - 120px)}
+.bundle{position:relative;perspective:9000px;perspective-origin:50% 0;width:min(1240px,calc(var(--W,100vw) - 290px));height:calc(var(--H,100vh) - 120px)}
 .bundle::before,.bundle::after{content:"";position:absolute;left:6px;right:6px;bottom:-6px;height:100%;background:#E9E7E2;z-index:0;box-shadow:0 20px 40px rgba(0,0,0,.4)}
 .bundle::after{left:12px;right:12px;bottom:-11px;background:#D9D6CF;z-index:-1}
 .bind{position:absolute;left:-4px;right:-4px;top:-10px;height:16px;background:#141216;z-index:60;border-radius:3px}
@@ -198,7 +199,12 @@ table.scene td.ask{color:var(--dir)}
 .btn:hover{background:var(--tab);border-color:var(--tab);color:#fff}
 .demo{margin:0 0 16px;padding-left:12px;border-left:3px solid var(--tab);font-size:14px;line-height:1.6;color:#4A4752}
 .demo a{color:var(--tab);font-weight:700;text-decoration:none}
-@media (prefers-reduced-motion:reduce){.sheet.lift,.sheet.drop{animation-duration:.01s}.sheet.cur .poster .beam,.sheet.cur .poster .pool{animation:none;opacity:1}.proj{transition:none}}
+/* 기기에서 애니메이션을 끈 경우: 돌리지 않고, 앞 장이 사라진 뒤 다음 장이 나타난다 */
+@media (prefers-reduced-motion:reduce){
+.sheet.lift,.sheet.under.back{animation:outfirst 1.2s ease forwards}
+.sheet.drop,.sheet.under:not(.back){animation:insecond 1.2s ease forwards}}
+@keyframes outfirst{0%{opacity:1}45%,100%{opacity:0}}
+@keyframes insecond{0%,50%{opacity:0}100%{opacity:1}}
 </style>
 </head>
 <body>
@@ -428,6 +434,13 @@ table.scene td.ask{color:var(--dir)}
 </main>
 
 <script>
+// 큰 화면에서는 대본 전체를 같은 비율로 키운다 (기준 1500 x 860)
+function fit(){
+  const z=Math.max(1,Math.min(1.7,innerWidth/1500,innerHeight/860));
+  const r=document.documentElement;
+  r.style.zoom=z; r.style.setProperty('--H',(innerHeight/z)+'px'); r.style.setProperty('--W',(innerWidth/z)+'px');
+}
+fit(); addEventListener('resize',fit);
 const sheets=[...document.querySelectorAll('.sheet')], N=sheets.length, toc=document.querySelector('.toc');
 function secs(s){return [...s.querySelectorAll('[data-sec]')];}
 sheets.forEach((s,i)=>{
@@ -447,7 +460,7 @@ function watch(s){
   toc.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.k===on.dataset.sec));
 }
 function paint(){
-  sheets.forEach((s,i)=>{s.classList.remove('cur','under','lift','drop'); if(i===cur)s.classList.add('cur');});
+  sheets.forEach((s,i)=>{s.classList.remove('cur','under','lift','drop','back'); if(i===cur)s.classList.add('cur');});
   document.querySelectorAll('.side>a').forEach((a,k)=>a.classList.toggle('on',k===cur));
   document.querySelectorAll('nav.top ul a').forEach((a,k)=>a.classList.toggle('on',k===cur));
   const s=sheets[cur];
@@ -460,7 +473,7 @@ function go(t,atEnd){
   busy=true; const a=sheets[cur], b=sheets[t];
   const bs=b.querySelector('.scroll'); bs.scrollTop=atEnd?bs.scrollHeight:0;
   if(t>cur){b.classList.add('under'); a.classList.remove('cur'); a.classList.add('lift');}
-  else {a.classList.add('under'); b.classList.add('drop');}
+  else {a.classList.add('under','back'); b.classList.add('drop');}
   setTimeout(()=>{cur=t; paint(); busy=false;},1320);
 }
 document.addEventListener('click',e=>{
