@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{
+--fb:Pretendard,sans-serif;--fs:'Gowun Batang',serif;--fh:Pretendard,sans-serif;
 /* 남색 무대와 호박색 조명. 종이 위 글자는 진한 호박색(--tab), 어두운 무대 위는 밝은 호박색(--tab2) */
 --desk:#1E2433;--paper:#FDFCF8;--ink:#1B2233;--dir:#6B7287;--line:#E3E6EC;--note:#FFF3A8;
 --stage:#182033;--bindc:#10151F;--steel:#3A4560;--edge:#2E3750;
@@ -16,7 +17,7 @@
 *{box-sizing:border-box}
 html{height:var(--H,100vh)}
 body{height:100%}
-body{margin:0;background:var(--desk);font-family:Pretendard,sans-serif;color:var(--ink);word-break:keep-all;line-height:1.6;overflow:hidden}
+body{margin:0;background:var(--desk);font-family:var(--fb);color:var(--ink);word-break:keep-all;line-height:1.6;overflow:hidden}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid var(--tab2);outline-offset:3px}
 
@@ -68,7 +69,7 @@ nav.top a.navpdf:hover{background:var(--tab2);color:var(--ink)}
 
 /* 장 끝: 다음 장 */
 .turn{margin:44px 48px 0;padding:18px 0 26px;border-top:1px dashed #C9C6CF;display:flex;justify-content:space-between;align-items:center}
-.turn span{font-family:'Gowun Batang',serif;color:var(--dir)}
+.turn span{font-family:var(--fs);color:var(--dir)}
 .turn button{all:unset;cursor:pointer;font-weight:700;color:var(--tab);font-size:16px}
 .dark .turn{border-color:var(--edge)}
 
@@ -106,9 +107,9 @@ table.play td{padding:7px 10px}
 .chips li{border:1px solid var(--line);background:#fff;padding:5px 10px;font-size:13px;border-radius:3px}
 .chips b{color:var(--tab);font-weight:700}
 .me img{width:150px;border-radius:4px;display:block}
-.me h1{font-family:'Gowun Batang',serif;font-size:44px;margin:14px 0 0;line-height:1.1}
+.me h1{font-family:var(--fs);font-size:44px;margin:14px 0 0;line-height:1.1}
 .me .role{margin:4px 0 14px;font-size:14.5px;color:var(--dir)}
-.me .tagline{font-family:'Gowun Batang',serif;font-size:19px;font-weight:700;line-height:1.45;margin:0 0 8px}
+.me .tagline{font-family:var(--fs);font-size:19px;font-weight:700;line-height:1.45;margin:0 0 8px}
 .me p{font-size:13.5px;margin:0 0 14px;color:#4A4752}
 .me .links{font-size:13.5px;line-height:1.9}
 .me .links a{text-decoration:none;font-weight:600}
@@ -134,17 +135,17 @@ table.play td{padding:7px 10px}
 @keyframes lampup{from{box-shadow:0 6px 16px rgba(255,240,205,0)}to{box-shadow:0 8px 22px rgba(255,240,205,.55)}}
 @keyframes fadeup{from{opacity:0}to{opacity:1}}
 .poster>div{position:relative}
-.poster .chap{font-family:'Gowun Batang',serif;color:var(--tab2);font-size:20px;margin-bottom:8px}
-.poster .ptitle{font-weight:900;font-size:64px;line-height:1.04;letter-spacing:-.02em}
-.poster .pline{margin:14px 0 0;font-family:'Gowun Batang',serif;font-size:20px;color:#E6E1DA}
-.poster .say{font-family:'Gowun Batang',serif;font-size:18px;line-height:1.75;color:#F3EFE9;margin:0 0 22px}
+.poster .chap{font-family:var(--fs);color:var(--tab2);font-size:20px;margin-bottom:8px}
+.poster .ptitle{font-family:var(--fh);font-weight:900;font-size:64px;line-height:1.04;letter-spacing:-.02em}
+.poster .pline{margin:14px 0 0;font-family:var(--fs);font-size:20px;color:#E6E1DA}
+.poster .say{font-family:var(--fs);font-size:18px;line-height:1.75;color:#F3EFE9;margin:0 0 22px}
 .p1 .who{display:flex;align-items:flex-end;gap:24px}
 .p1 .pline{white-space:nowrap;font-size:18px}
 .p1 .who img{width:132px;border-radius:3px;display:block}
 .p1 .say b{font-size:22px!important;color:#fff!important;line-height:1.4;margin-bottom:10px!important}
 .credits a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
 .credits a:hover{color:var(--tab2);border-color:var(--tab2)}
-.poster .say b{display:block;font-family:Pretendard,sans-serif;font-size:13px;color:var(--tab2);margin-bottom:4px}
+.poster .say b{display:block;font-family:var(--fb);font-size:13px;color:var(--tab2);margin-bottom:4px}
 .credits{display:grid;grid-template-columns:52px 1fr;gap:4px 14px;margin:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.3);font-size:13.5px}
 .credits dt{color:var(--tab2);font-weight:700}
 .credits dd{margin:0;color:#D8D3CC}
@@ -154,7 +155,7 @@ table.play td{padding:7px 10px}
 .blk>h3{font-size:20px;margin:0 0 4px}
 .blk>p.sub{margin:0 0 16px;color:var(--dir);font-size:14px}
 .self{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-.self .tagline{font-family:'Gowun Batang',serif;font-size:30px;font-weight:700;line-height:1.35;margin:0 0 14px}
+.self .tagline{font-family:var(--fs);font-size:30px;font-weight:700;line-height:1.35;margin:0 0 14px}
 .self p{margin:0 0 12px;font-size:15.5px;line-height:1.8}
 .str{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .str li{border:1px solid var(--line);border-top:3px solid var(--ink);padding:12px 14px;font-weight:700;font-size:15px;background:#fff}
@@ -175,7 +176,7 @@ table.scene td.ask{color:var(--dir)}
 .two h4{font-size:15px;margin:0 0 8px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
 .steps{list-style:none;counter-reset:s;margin:0;padding:0}
 .steps li{counter-increment:s;display:grid;grid-template-columns:26px 74px 1fr;gap:0 8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.steps li::before{content:counter(s);font-family:'Gowun Batang',serif;color:var(--tab);font-size:16px}
+.steps li::before{content:counter(s);font-family:var(--fs);color:var(--tab);font-size:16px}
 .ai{width:100%;border-collapse:collapse;font-size:14px}
 .ai th{text-align:left;color:var(--dir);font-weight:600;font-size:13px;padding:0 10px 8px 0}
 .ai td{padding:10px 10px 10px 0;border-top:1px solid var(--line);vertical-align:top}
@@ -184,10 +185,10 @@ table.scene td.ask{color:var(--dir)}
 .essay{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .essay li{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:18px 0;border-bottom:1px solid var(--line)}
 .essay .q{font-weight:700;font-size:16px}
-.essay .q span{display:block;font-family:'Gowun Batang',serif;color:var(--tab);font-size:22px;line-height:1.1;margin-bottom:4px}
+.essay .q span{display:block;font-family:var(--fs);color:var(--tab);font-size:22px;line-height:1.1;margin-bottom:4px}
 .essay .a p{margin:0 0 8px;font-size:14.5px;line-height:1.8;color:#3A3842}
 .essay .a p:last-child{margin:0}
-.essay .a p.c{font-family:'Gowun Batang',serif;font-size:18px;font-weight:700;color:var(--ink);line-height:1.5;margin-bottom:10px}
+.essay .a p.c{font-family:var(--fs);font-size:18px;font-weight:700;color:var(--ink);line-height:1.5;margin-bottom:10px}
 .essay .a b{color:var(--ink)}
 /* 3장: 어두운 무대, 보고 있는 기획서만 조명을 받는다 */
 .dark .scroll{background:var(--stage)}
@@ -387,7 +388,7 @@ table.scene td.ask{color:var(--dir)}
 </section>
 <section class="blk" data-sec="게임 플레이 기록">
 <h3>게임 플레이 기록</h3>
-<p class="sub">스팀과 휴대폰 기록을 합쳤습니다. 50시간 이상은 표로, 나머지는 아래에 시간순으로 정리했습니다.</p>
+<p class="sub">스팀, 휴대폰, 닌텐도 기록을 합쳤습니다. 50시간 이상은 표로, 나머지는 아래에 시간순으로 정리했습니다.</p>
 <table class="cue play">
 <tr><th style="width:25%">게임</th><th style="width:20%">장르</th><th style="width:13%">플랫폼</th><th style="width:14%">플레이 시간</th><th>비고</th></tr>
 <tr><td class="k">하스스톤</td><td>디지털 카드 게임</td><td>모바일</td><td class="hr">2,988시간</td><td class="nt"></td></tr>
@@ -399,10 +400,18 @@ table.scene td.ask{color:var(--dir)}
 <tr><td class="k">원신</td><td>오픈월드 액션 RPG</td><td>PC, 모바일</td><td class="hr">200 ~ 300시간</td><td class="nt">PC 시간 추정</td></tr>
 <tr><td class="k">명일방주: 엔드필드</td><td>전략 RPG</td><td>PC, 모바일</td><td class="hr">200 ~ 300시간</td><td class="nt">PC 시간 추정</td></tr>
 <tr><td class="k">스도리카</td><td>수집형 RPG, 턴제</td><td>모바일</td><td class="hr">225시간</td><td class="nt"></td></tr>
+<tr><td class="k">젤다의 전설 야생의 숨결</td><td>오픈월드 액션 어드벤처</td><td>닌텐도</td><td class="hr">200시간</td><td class="nt"></td></tr>
+<tr><td class="k">젤다의 전설 왕국의 눈물</td><td>오픈월드 액션 어드벤처</td><td>닌텐도</td><td class="hr">200시간</td><td class="nt"></td></tr>
 <tr><td class="k">몬스터 헌터 라이즈</td><td>헌팅 액션</td><td>PC</td><td class="hr">194시간</td><td class="nt"></td></tr>
 <tr><td class="k">오버워치</td><td>팀 기반 FPS</td><td>PC</td><td class="hr">183시간</td><td class="nt"></td></tr>
 <tr><td class="k">라이브러리 오브 루이나</td><td>덱 빌딩, 턴제</td><td>PC</td><td class="hr">113시간</td><td class="nt">도전 과제 76/76 전부 달성</td></tr>
 <tr><td class="k">레인보우 식스 시즈</td><td>전술 FPS</td><td>PC</td><td class="hr">109시간</td><td class="nt"></td></tr>
+<tr><td class="k">젤다의 전설 몽환의 모래시계</td><td>액션 어드벤처</td><td>닌텐도</td><td class="hr">약 100시간</td><td class="nt">추정</td></tr>
+<tr><td class="k">젤다의 전설 스카이워드 소드</td><td>액션 어드벤처</td><td>닌텐도</td><td class="hr">약 100시간</td><td class="nt">추정</td></tr>
+<tr><td class="k">젤다의 전설 황혼의 공주</td><td>액션 어드벤처</td><td>닌텐도</td><td class="hr">약 100시간</td><td class="nt">추정</td></tr>
+<tr><td class="k">포켓몬스터 소드, 실드</td><td>수집형 RPG, 턴제</td><td>닌텐도</td><td class="hr">100시간</td><td class="nt"></td></tr>
+<tr><td class="k">포켓몬스터 스칼렛, 바이올렛</td><td>수집형 RPG, 턴제</td><td>닌텐도</td><td class="hr">100시간</td><td class="nt"></td></tr>
+<tr><td class="k">포켓몬스터 블랙, 화이트</td><td>수집형 RPG, 턴제</td><td>닌텐도</td><td class="hr">100시간</td><td class="nt"></td></tr>
 <tr><td class="k">트릭컬 리바이브</td><td>수집형 RPG</td><td>모바일</td><td class="hr">95시간</td><td class="nt"></td></tr>
 <tr><td class="k">에이펙스 레전드</td><td>배틀로얄 FPS</td><td>PC</td><td class="hr">88시간</td><td class="nt"></td></tr>
 <tr><td class="k">프린세스 커넥트! Re:Dive</td><td>수집형 RPG</td><td>모바일</td><td class="hr">68시간</td><td class="nt"></td></tr>
