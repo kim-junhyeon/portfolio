@@ -528,7 +528,7 @@ document.addEventListener('click',e=>{
 
 });
 // 장 끝에서 더 내리면 다음 장, 장 맨 위에서 더 올리면 앞 장. 얼마나 더 내려야 하는지 막대로 보여 준다
-const pull=document.querySelector('.pull'), pullTxt=pull.querySelector('span'), pullBar=pull.querySelector('b'), NEED=320;
+const pull=document.querySelector('.pull'), pullTxt=pull.querySelector('span'), pullBar=pull.querySelector('b'), NEED=150;
 let push=0,pushT;
 function pullOff(){push=0;pull.classList.remove('on');pullBar.style.width='0';}
 addEventListener('wheel',e=>{
@@ -537,15 +537,15 @@ addEventListener('wheel',e=>{
   if(!sc.contains(e.target))return;
   const atEnd=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-4, atTop=sc.scrollTop<=2;
   const down=e.deltaY>0;
-  if((down&&(!atEnd||cur>=N-1))||(!down&&(!atTop||cur<=0))){pullOff();return;}
+  if((down&&!atEnd)||(!down&&(!atTop||cur<=0))){pullOff();return;}
   if(Math.sign(push)!==Math.sign(e.deltaY))push=0;
   push+=Math.max(-120,Math.min(120,e.deltaY));
   clearTimeout(pushT); pushT=setTimeout(pullOff,900);
-  const nx=sheets[cur+(down?1:-1)];
+  const last=down&&cur>=N-1, nx=last?sheets[0]:sheets[cur+(down?1:-1)];
   pull.className='pull on '+(down?'down':'up');
-  pullTxt.textContent=(down?'계속 내리면 다음 장 ':'계속 올리면 앞 장 ')+nx.dataset.name;
+  pullTxt.textContent=(last?'계속 내리면 처음으로 ':down?'계속 내리면 다음 장 ':'계속 올리면 앞 장 ')+nx.dataset.name;
   pullBar.style.width=Math.min(100,Math.abs(push)/NEED*100)+'%';
-  if(push>=NEED){pullOff();go(cur+1);} else if(push<=-NEED){pullOff();go(cur-1,true);}
+  if(push>=NEED){pullOff();go(last?0:cur+1);} else if(push<=-NEED){pullOff();go(cur-1,true);}
 },{passive:true});
 paint();
 </script>
