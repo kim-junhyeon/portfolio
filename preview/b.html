@@ -199,12 +199,6 @@ table.scene td.ask{color:var(--dir)}
 .btn:hover{background:var(--tab);border-color:var(--tab);color:#fff}
 .demo{margin:0 0 16px;padding-left:12px;border-left:3px solid var(--tab);font-size:14px;line-height:1.6;color:#4A4752}
 .demo a{color:var(--tab);font-weight:700;text-decoration:none}
-/* 기기에서 애니메이션을 끈 경우: 돌리지 않고, 앞 장이 사라진 뒤 다음 장이 나타난다 */
-@media (prefers-reduced-motion:reduce){
-.sheet.lift,.sheet.under.back{animation:outfirst 1.2s ease forwards}
-.sheet.drop,.sheet.under:not(.back){animation:insecond 1.2s ease forwards}}
-@keyframes outfirst{0%{opacity:1}45%,100%{opacity:0}}
-@keyframes insecond{0%,50%{opacity:0}100%{opacity:1}}
 </style>
 </head>
 <body>
