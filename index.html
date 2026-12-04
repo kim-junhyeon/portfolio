@@ -101,6 +101,10 @@ nav.top a.navpdf:hover{background:var(--tab2);color:var(--ink)}
 table.play td.hr{font-weight:700;white-space:nowrap}
 table.play td.nt{color:var(--dir);font-size:13px}
 table.play td{padding:7px 10px}
+.play-sec.fold table.play tr:nth-child(n+7),.play-sec.fold .more,.play-sec.fold .chips{display:none}
+.foldbtn{all:unset;box-sizing:border-box;display:block;width:100%;margin-top:14px;padding:12px 0;text-align:center;cursor:pointer;border:1px solid var(--line);background:var(--tabsoft);color:var(--tab);font-weight:700;font-size:14px;border-radius:3px}
+.foldbtn:hover{border-color:var(--tab2)}
+.foldbtn:focus-visible{outline:2px solid var(--tab2);outline-offset:2px}
 .more{font-size:14px;margin:22px 0 10px;color:var(--ink)}
 .play-sec{margin-top:64px;padding-top:40px;border-top:2px solid var(--ink)}
 .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px}
@@ -473,7 +477,7 @@ table.play th:nth-child(2),table.play td:nth-child(2),table.play th:nth-child(3)
 <li><div class="q"><span>7</span>일하는 방식</div><div class="a"><p class="c">작업 전에 기준부터 정하고, 결과물은 직접 플레이해 판단합니다.</p><p>작업을 시작할 때는 방향을 정하는 단계를 먼저 거쳐 규칙을 정하고, 그 규칙을 AI 프로젝트에 넣어 둡니다. 팀 작업은 깃허브, Jira, Confluence에서 읽어 와 진행 상황부터 맞추고, 팀원의 작업물을 건드리지 않도록 이 과정을 스킬로 고정했습니다. 아이디어는 제가 먼저 방향을 잡아 초안으로 주고, AI에게 이유와 안 되는 점을 반론하게 한 뒤 결정합니다. 결과물은 간단히 구현해 직접 플레이하며 조정합니다. AI에게 모든 걸 맡기지 말고, 방향을 확실하게 말하고, 다르면 아니라고 하고 고치게 해야 한다고 생각합니다.</p></div></li>
 </ol>
 </section>
-<section class="blk play-sec" data-sec="플레이 히스토리">
+<section class="blk play-sec fold" data-sec="플레이 히스토리">
 <h3>게임 플레이 히스토리</h3>
 <table class="cue play">
 <tr><th style="width:25%">게임</th><th style="width:20%">장르</th><th style="width:13%">플랫폼</th><th style="width:14%">플레이 시간</th><th>비고</th></tr>
@@ -512,6 +516,7 @@ table.play th:nth-child(2),table.play td:nth-child(2),table.play th:nth-child(3)
 </table>
 <h4 class="more">그 외 플레이한 게임</h4>
 <ul class="chips"><li>탁트오퍼스 <b>49시간</b></li><li>명조: 워더링 웨이브 <b>46시간</b></li><li>로보토미 코퍼레이션 <b>46시간</b></li><li>메멘토 모리 <b>42시간</b></li><li>세피리아 <b>42시간</b></li><li>DJMAX RESPECT V <b>39시간</b></li><li>Pokémon Champions <b>36시간</b></li><li>어쌔신 크리드 4 블랙 플래그 <b>34시간</b></li><li>팰월드 <b>32시간</b></li><li>블랙클로버 모바일 <b>30시간</b></li><li>어쌔신 크리드 오디세이 <b>30시간</b></li><li>파 크라이 5 <b>30시간</b></li><li>데이브 더 다이버 <b>28시간</b></li><li>코어 키퍼 <b>27시간</b></li><li>Cytus II <b>24시간</b></li><li>블루 아카이브 <b>21시간</b></li><li>아이작의 번제: 리버스 <b>21시간</b></li><li>툼 레이더 <b>16시간</b></li><li>레전드 오브 룬테라 <b>15시간</b></li><li>쿠키런 키우기 <b>15시간</b></li><li>섀도우버스 <b>14시간</b></li><li>산나비 <b>14시간</b></li><li>메이플스토리M <b>13시간</b></li><li>유희왕 마스터 듀얼 <b>12시간</b></li><li>디비니티: 오리지널 신 2 <b>12시간</b></li><li>ALTER EGO <b>12시간</b></li><li>Deemo <b>9시간</b></li><li>R.E.P.O. <b>8시간</b></li><li>워프레임 <b>8시간</b></li><li>쿠키런: 킹덤 <b>6시간</b></li><li>PEAK <b>6시간</b></li><li>신월동행 <b>4시간</b></li><li>언더테일 <b>4시간</b></li><li>DEEMO II <b>3시간</b></li><li>회색도시 <b>3시간</b></li></ul>
+<button class="foldbtn" type="button" aria-expanded="false"></button>
 </section>
 </div>
 <div class="turn"><button data-go="1">앞 장 제2장 지금까지 한 프로젝트</button><button data-go="0">처음으로</button></div>
@@ -611,6 +616,21 @@ addEventListener('scroll',()=>{
 },{passive:true});
 paint();
 if(MOBILE.matches&&cur>0)setTimeout(()=>sheets[cur].scrollIntoView(),50);
+
+(function(){
+  const sec=document.querySelector('.play-sec'), btn=sec.querySelector('.foldbtn');
+  const rest=sec.querySelectorAll('table.play tr').length-6+sec.querySelectorAll('.chips li').length;
+  const label=()=>{const f=sec.classList.contains('fold');btn.textContent=f?'나머지 '+rest+'개 게임 펼치기':'접기';btn.setAttribute('aria-expanded',String(!f));};
+  label();
+  btn.addEventListener('click',()=>{
+    const sc=sec.closest('.scroll'), scrolls=sc&&sc.scrollHeight>sc.clientHeight&&getComputedStyle(sc).overflowY!=='visible';
+    const folding=!sec.classList.contains('fold'), before=btn.getBoundingClientRect().top;
+    sec.classList.toggle('fold'); label();
+    if(!folding)return;
+    const z=btn.getBoundingClientRect().height/btn.offsetHeight||1, d=(btn.getBoundingClientRect().top-before)/z;
+    if(scrolls)sc.scrollTop+=d; else window.scrollBy(0,d);
+  });
+})();
 </script>
 </body>
 </html>
