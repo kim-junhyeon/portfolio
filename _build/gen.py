@@ -29,7 +29,7 @@ SCENE = {'memory-ender':'메모리 엔더','aftermath':'Aftermath','echo':'잔�
 
 def head(title, depth, active, scene=''):
     p = '../' * depth
-    nav = [('index.html#1', '이력서', 'resume'), ('index.html#2', '지금까지 한 프로젝트', 'home'), ('index.html#3', '자기소개', 'about')]
+    nav = [('index.html#1', '이력서', 'resume'), ('index.html#2', '대표 프로젝트', 'home'), ('index.html#3', '자기소개', 'about')]
     items = ''.join(f'<li><a href="{p}{h}" class="{"on" if k == active or (active == "analysis" and k == "home") else ""}">{t}</a></li>' for h, t, k in nav)
     items += f'<li><a class="navpdf" href="{p}files/portfolio.pdf?v=1202b" target="_blank" rel="noopener">PDF</a></li>'
     return f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -38,7 +38,7 @@ def head(title, depth, active, scene=''):
 <link rel="stylesheet" href="{p}assets/style.css?v=22"></head><body class="script">
 <nav class="top"><div class="wrap"><a class="brand" href="{p}index.html#1">김준현</a><ul>{items}</ul></div></nav>
 <main class="desk"><article class="paper">
-<div class="shead"><div><b>작품</b><span>김준현 포트폴리오</span></div><div><b>장</b><span>제2장 지금까지 한 프로젝트</span></div><div><b>장면</b><span>{scene}</span></div><div><a href="{p}index.html#2">목록으로</a></div></div>
+<div class="shead"><div><b>작품</b><span>김준현 포트폴리오</span></div><div><b>장</b><span>제2장 대표 프로젝트</span></div><div><b>장면</b><span>{scene}</span></div><div><a href="{p}index.html#2">목록으로</a></div></div>
 '''
 
 def foot(depth):
@@ -55,8 +55,8 @@ def card(pr, p):
         th = f'<div class="txt" style="background:{pr["color"]};{nudge}">{pr["name"]}</div>'
     return f'''<a class="card" href="{p}projects/{pr["slug"]}.html"><div class="thumb">{th}</div><div class="c"><div class="tag">{pr["tag"]}</div><h4>{pr["name"]}</h4><p>{pr["hook"]}</p><div class="more">자세히 보기</div></div></a>'''
 
-CYCLE = [(x['slug'], 'projects/' + x['slug'] + '.html', x['name'], x['hook'], 'NEXT PROJECT') for x in PROJECTS] + \
-        [('analysis', 'analysis.html', '게임 분석 및 제안', '상용 게임의 시스템과 콘텐츠를 분석하고 개선안을 제안', 'NEXT')]
+CYCLE = [('analysis', 'analysis.html', '게임 분석 및 제안', '상용 게임의 시스템과 콘텐츠를 분석하고 개선안을 제안', 'NEXT')] + \
+        [(x['slug'], 'projects/' + x['slug'] + '.html', x['name'], x['hook'], 'NEXT PROJECT') for x in PROJECTS]
 
 def next_block(slug, depth=1):
     p = '../' * depth
@@ -67,7 +67,7 @@ def next_block(slug, depth=1):
     pl = 'PREV PROJECT' if pv[4] == 'NEXT PROJECT' else 'PREV'
     return f'''<section class="next"><div class="wrap"><div class="grid g3">
 <a class="box" href="{p}{pv[1]}"><small>{'앞 장면' if pl.startswith('PREV') else pl}</small><b>{pv[2]}</b><span>{cut(pv[3])}</span></a>
-<a class="box dark" href="{p}index.html#2"><small>목록</small><b>지금까지 한 프로젝트</b><span>프로젝트 다섯 개를 한눈에</span></a>
+<a class="box dark" href="{p}index.html#2"><small>목록</small><b>대표 프로젝트</b><span>프로젝트 다섯 개를 한눈에</span></a>
 <a class="box" href="{p}{nx[1]}"><small>다음 장면</small><b>{nx[2]}</b><span>{cut(nx[3])}</span></a>
 </div></div></section>'''
 
